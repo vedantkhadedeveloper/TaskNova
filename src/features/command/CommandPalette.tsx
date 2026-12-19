@@ -25,7 +25,8 @@ import { searchTasks, sortTasks } from '@/features/tasks/selectors';
 import { PROJECT_DOT } from '@/features/tasks/styles';
 import { TaskMeta } from '@/features/tasks/components/TaskMeta';
 import { useTaskStore } from '@/stores/task-store';
-import { useUiStore } from '@/stores/ui-store';
+import { toast, useUiStore } from '@/stores/ui-store';
+import { parseQuickAdd } from '@/features/tasks/parse-quick-add';
 import { sendChatMessage } from '@/features/ai/chat';
 
 interface Command {
@@ -105,8 +106,12 @@ function Palette({ onClose }: { onClose: () => void }) {
         keywords: 'add create',
         run: () => {
           if (q) {
-            useTaskStore.getState().addTask({ title: q });
+            const task = useTaskStore.getState().addTask(parseQuickAdd(q));
             onClose();
+            toast('Task added', {
+              tone: 'success',
+              action: { label: 'Open', onClick: () => ui.selectTask(task.id) },
+            });
           } else ui.openQuickAdd();
         },
       },
