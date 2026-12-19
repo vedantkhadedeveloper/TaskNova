@@ -80,6 +80,23 @@ export function planPrompt(req: RequestOf<'plan'>): Prompt {
   };
 }
 
+export function triagePrompt(req: RequestOf<'triage'>): Prompt {
+  return {
+    temperature: 0.2,
+    system: [
+      BASE,
+      'Triage the inbox: for each task suggest a priority, a due date and a project.',
+      '- Return one suggestion per task id given, using only those ids.',
+      '- priority: "high" only for urgent or important work; leave null when the current value is fine.',
+      '- dueDate: yyyy-MM-dd when the title implies timing or the task is clearly time-sensitive; otherwise null. Never in the past.',
+      '- projectId: the id of the clearly best-fitting project from the list, or null. Never invent ids.',
+      '- reason: under 15 words explaining the suggestion.',
+      clock(req),
+    ].join('\n'),
+    user: JSON.stringify({ tasks: req.tasks, projects: req.projects }),
+  };
+}
+
 export function chatPrompt(req: RequestOf<'chat'>): Prompt {
   const transcript = req.messages.map((m) => ({ role: m.role, content: m.content }));
   return {

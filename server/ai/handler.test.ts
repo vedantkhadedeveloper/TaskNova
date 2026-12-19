@@ -79,6 +79,59 @@ describe('handleAiRequest', () => {
   });
 });
 
+describe('triage', () => {
+  const task = (id: string) =>
+    ({
+      id,
+      title: id,
+      priority: 'none',
+      status: 'todo',
+      dueDate: null,
+      tags: [],
+      estimateMinutes: null,
+    }) as const;
+
+  it('keeps only suggestions for known tasks and projects, never in the past', async () => {
+    const result = await handleAiRequest(
+      {
+        action: 'triage',
+        today: '2026-12-16',
+        tasks: [task('a'), task('b')],
+        projects: [{ id: 'p1', name: 'Work' }],
+      },
+      ok({
+        suggestions: [
+          {
+            id: 'a',
+            priority: 'high',
+            dueDate: '2026-12-18',
+            projectId: 'p1',
+            reason: 'Client deadline',
+          },
+          { id: 'a', priority: 'low' },
+          { id: 'b', dueDate: '2026-12-01', projectId: 'nope' },
+          { id: 'ghost', priority: 'high' },
+        ],
+      }),
+    );
+    expect(result).toEqual({
+      status: 200,
+      body: {
+        suggestions: [
+          {
+            id: 'a',
+            priority: 'high',
+            dueDate: '2026-12-18',
+            projectId: 'p1',
+            reason: 'Client deadline',
+          },
+          { id: 'b', priority: null, dueDate: null, projectId: null, reason: '' },
+        ],
+      },
+    });
+  });
+});
+
 describe('handleHttp', () => {
   const env = { GEMINI_API_KEY: '' };
 

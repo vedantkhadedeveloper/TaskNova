@@ -7,7 +7,14 @@ import {
   type AiRequest,
 } from '../../shared/ai-contract.js';
 import { UpstreamError, type GenerateJson } from './gemini.js';
-import { breakdownPrompt, chatPrompt, parsePrompt, planPrompt, type Prompt } from './prompts.js';
+import {
+  breakdownPrompt,
+  chatPrompt,
+  parsePrompt,
+  planPrompt,
+  triagePrompt,
+  type Prompt,
+} from './prompts.js';
 
 export interface HandlerResult {
   status: number;
@@ -27,6 +34,8 @@ function promptFor(req: AiRequest): Prompt {
       return breakdownPrompt(req);
     case 'plan':
       return planPrompt(req);
+    case 'triage':
+      return triagePrompt(req);
     case 'chat':
       return chatPrompt(req);
   }
@@ -80,6 +89,25 @@ export async function handleAiRequest(
     const known = new Set(request.tasks.map((t) => t.id));
     const ids = result.data.orderedTaskIds.filter((id) => known.has(id));
     return { status: 200, body: { ...result.data, orderedTaskIds: [...new Set(ids)] } };
+  }
+
+  if (request.action === 'triage' && 'suggestions' in result.data) {
+    // Drop suggestions for unknown tasks, unknown projects and past dates; one per task.
+    const taskIds = new Set(request.tasks.map((t) => t.id));
+    const projectIds = new Set(request.projects.map((p) => p.id));
+    const seen = new Set<string>();
+    const suggestions = result.data.suggestions.flatMap((s) => {
+      if (!taskIds.has(s.id) || seen.has(s.id)) return [];
+      seen.add(s.id);
+      return [
+        {
+          ...s,
+          projectId: s.projectId && projectIds.has(s.projectId) ? s.projectId : null,
+          dueDate: s.dueDate && s.dueDate >= request.today ? s.dueDate : null,
+        },
+      ];
+    });
+    return { status: 200, body: { suggestions } };
   }
 
   return { status: 200, body: result.data };

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Inbox } from 'lucide-react';
 import { Page } from '@/components/Page';
 import { EmptyState } from '@/components/ui/misc';
+import { InboxTriage } from '@/features/ai/InboxTriage';
 import { QuickAdd } from '@/features/tasks/components/QuickAdd';
 import { TaskList } from '@/features/tasks/components/TaskRow';
 import { selectInbox } from '@/features/tasks/selectors';
@@ -17,7 +18,8 @@ export function InboxPage() {
       icon={<Inbox className="text-sky-500" />}
       subtitle="Open tasks that are not in a project yet."
     >
-      <QuickAdd className="mb-6" />
+      <QuickAdd className="mb-4" />
+      <InboxTriage inbox={inbox} />
       {inbox.length ? (
         <TaskList tasks={inbox} />
       ) : (

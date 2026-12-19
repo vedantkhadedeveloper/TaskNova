@@ -57,6 +57,11 @@ export const AiRequestSchema = z.discriminatedUnion('action', [
       .optional(),
   }),
   ClockSchema.extend({
+    action: z.literal('triage'),
+    tasks: z.array(TaskContextSchema).min(1).max(50),
+    projects: z.array(z.object({ id: z.string().max(64), name: z.string().max(100) })).max(50),
+  }),
+  ClockSchema.extend({
     action: z.literal('chat'),
     messages: z
       .array(
@@ -114,6 +119,21 @@ export const PlanResultSchema = z.object({
   tips: z.array(z.string().max(300)).max(5).default([]),
 });
 
+export const TriageSuggestionSchema = z.object({
+  /** Id of a task from the request. */
+  id: z.string(),
+  priority: z.enum(PRIORITIES).nullable().default(null),
+  dueDate: isoDate.nullable().default(null),
+  /** Id of a project from the request, or null to leave it in the inbox. */
+  projectId: z.string().nullable().default(null),
+  reason: z.string().max(200).default(''),
+});
+export type TriageSuggestion = z.infer<typeof TriageSuggestionSchema>;
+
+export const TriageResultSchema = z.object({
+  suggestions: z.array(TriageSuggestionSchema).max(50),
+});
+
 export const ChatResultSchema = z.object({
   reply: z.string().min(1).max(8000),
 });
@@ -122,6 +142,7 @@ export const AiResultSchemas = {
   parse: ParseResultSchema,
   breakdown: BreakdownResultSchema,
   plan: PlanResultSchema,
+  triage: TriageResultSchema,
   chat: ChatResultSchema,
 } as const satisfies Record<AiAction, z.ZodType>;
 
