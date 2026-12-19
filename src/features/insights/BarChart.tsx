@@ -89,6 +89,11 @@ export function BarChart({
               </span>
             ))}
           </div>
+          {data.every((d) => d.value === 0) && (
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-center text-xs text-zinc-400" style={{ height }}>
+              No activity in this period yet
+            </div>
+          )}
           {active && hover !== null && (
             <div
               className="pointer-events-none absolute -top-2 z-10 -translate-x-1/2 -translate-y-full rounded-lg bg-zinc-900 px-2.5 py-1.5 text-xs whitespace-nowrap text-white shadow-lg dark:bg-zinc-700"

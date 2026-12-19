@@ -1,11 +1,11 @@
-import { AlarmClock, Calendar, Flag, ListChecks, Timer } from 'lucide-react';
+import { AlarmClock, Calendar, Flag, ListChecks, Repeat, Timer } from 'lucide-react';
 import { Badge } from '@/components/ui/misc';
 import { formatMinutes } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { daysFromToday, formatDueDate, formatTime } from '@/lib/dates';
 import { useTaskStore } from '@/stores/task-store';
 import { PRIORITY_STYLES, PROJECT_DOT } from '../styles';
-import { PRIORITY_LABEL, type Task } from '../types';
+import { PRIORITY_LABEL, RECURRENCE_LABEL, type Task } from '../types';
 
 /** The compact row of chips under a task title. Renders nothing when there is nothing to show. */
 export function TaskMeta({ task, hideDate, hideProject }: { task: Task; hideDate?: boolean; hideProject?: boolean }) {
@@ -33,6 +33,12 @@ export function TaskMeta({ task, hideDate, hideProject }: { task: Task; hideDate
       <span key="time" className="inline-flex items-center gap-1">
         <AlarmClock className="size-3" aria-hidden />
         {formatTime(task.dueTime)}
+      </span>
+    ),
+    task.recurrence && (
+      <span key="repeat" className="inline-flex items-center gap-1" title={RECURRENCE_LABEL[task.recurrence]}>
+        <Repeat className="size-3" aria-hidden />
+        <span className="sr-only">{RECURRENCE_LABEL[task.recurrence]}</span>
       </span>
     ),
     task.priority !== 'none' && (

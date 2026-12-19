@@ -160,7 +160,7 @@ function Column({
         isOver ? 'border-accent-400 bg-accent-50/60 dark:border-accent-700 dark:bg-accent-950/30' : 'border-transparent',
       )}
     >
-      <header className="flex items-center gap-2 px-2 pt-1 pb-2">
+      <header className="flex h-9 items-center gap-2 px-2 pt-1 pb-2">
         <span className={cn('size-2 rounded-full', COLUMN_ACCENT[status])} aria-hidden />
         <h2 className="text-sm font-semibold">{STATUS_LABEL[status]}</h2>
         <span className="text-xs text-zinc-400 tabular-nums">{total}</span>
