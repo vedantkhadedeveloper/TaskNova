@@ -112,3 +112,18 @@ describe('keyboard list navigation', () => {
     expect(useTaskStore.getState().tasks.find((t) => t.title === 'First')!.status).toBe('done');
   });
 });
+
+describe('task details', () => {
+  it('keeps unsaved edits when the sheet is closed with Escape', async () => {
+    const user = userEvent.setup();
+    const task = useTaskStore.getState().addTask({ title: 'Draft memo' });
+    renderApp('/inbox');
+    await user.click(await screen.findByText('Draft memo'));
+    await user.type(await screen.findByRole('textbox', { name: 'Notes' }), 'Mention the budget');
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(useUiStore.getState().selectedTaskId).toBeNull());
+    expect(useTaskStore.getState().tasks.find((t) => t.id === task.id)!.notes).toBe(
+      'Mention the budget',
+    );
+  });
+});

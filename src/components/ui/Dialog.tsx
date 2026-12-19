@@ -41,17 +41,27 @@ export function Dialog({
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  /**
+   * Fields inside save on blur. Closing unmounts them before a blur would fire,
+   * so blur the focused field first and its pending edit is committed.
+   */
+  const close = () => {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && ref.current?.contains(active)) active.blur();
+    onClose();
+  };
+
   return (
     <dialog
       ref={ref}
       aria-label={title}
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        close();
       }}
       onClick={(e) => {
         // A click on the backdrop targets the dialog element itself.
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) close();
       }}
       className={cn(
         'backdrop:animate-fade-in bg-transparent p-0 text-zinc-900 dark:text-zinc-100',
@@ -92,7 +102,7 @@ export function Dialog({
                 </div>
               )}
               {!hideClose && (
-                <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close">
+                <Button variant="ghost" size="icon-sm" onClick={close} aria-label="Close">
                   <X />
                 </Button>
               )}
