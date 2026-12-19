@@ -14,7 +14,9 @@ describe('Markdown', () => {
   });
 
   it('renders inline formatting as elements, never as HTML', () => {
-    const { container } = render(<Markdown>{'Do **this** then *that* with `code` <img src=x onerror=alert(1)>'}</Markdown>);
+    const { container } = render(
+      <Markdown>{'Do **this** then *that* with `code` <img src=x onerror=alert(1)>'}</Markdown>,
+    );
     expect(screen.getByText('this').tagName).toBe('STRONG');
     expect(screen.getByText('that').tagName).toBe('EM');
     expect(screen.getByText('code').tagName).toBe('CODE');

@@ -44,7 +44,13 @@ export function CommandPalette() {
   const open = useUiStore((s) => s.commandOpen);
   const setOpen = useUiStore((s) => s.setCommandOpen);
   return (
-    <Dialog open={open} onClose={() => setOpen(false)} placement="top" title="Command palette" hideHeader>
+    <Dialog
+      open={open}
+      onClose={() => setOpen(false)}
+      placement="top"
+      title="Command palette"
+      hideHeader
+    >
       {open && <Palette onClose={() => setOpen(false)} />}
     </Dialog>
   );
@@ -149,11 +155,45 @@ function Palette({ onClose }: { onClose: () => void }) {
       { id: 'go-today', label: 'Today', icon: <Star />, path: '/today', key: 'T' },
       { id: 'go-inbox', label: 'Inbox', icon: <Inbox />, path: '/inbox', key: 'I' },
       { id: 'go-upcoming', label: 'Upcoming', icon: <CalendarDays />, path: '/upcoming', key: 'U' },
-      { id: 'go-board', label: 'Board', icon: <Columns3 />, path: '/board', key: 'B', keywords: 'kanban' },
-      { id: 'go-focus', label: 'Focus timer', icon: <Timer />, path: '/focus', key: 'F', keywords: 'pomodoro' },
-      { id: 'go-insights', label: 'Insights', icon: <BarChart3 />, path: '/insights', key: 'N', keywords: 'stats' },
-      { id: 'go-completed', label: 'Completed', icon: <CheckCircle2 />, path: '/completed', key: 'C' },
-      { id: 'go-settings', label: 'Settings', icon: <Settings />, path: '/settings', key: 'S', keywords: 'export import backup' },
+      {
+        id: 'go-board',
+        label: 'Board',
+        icon: <Columns3 />,
+        path: '/board',
+        key: 'B',
+        keywords: 'kanban',
+      },
+      {
+        id: 'go-focus',
+        label: 'Focus timer',
+        icon: <Timer />,
+        path: '/focus',
+        key: 'F',
+        keywords: 'pomodoro',
+      },
+      {
+        id: 'go-insights',
+        label: 'Insights',
+        icon: <BarChart3 />,
+        path: '/insights',
+        key: 'N',
+        keywords: 'stats',
+      },
+      {
+        id: 'go-completed',
+        label: 'Completed',
+        icon: <CheckCircle2 />,
+        path: '/completed',
+        key: 'C',
+      },
+      {
+        id: 'go-settings',
+        label: 'Settings',
+        icon: <Settings />,
+        path: '/settings',
+        key: 'S',
+        keywords: 'export import backup',
+      },
     ].map(({ path, key, ...rest }) => ({
       ...rest,
       group: 'Go to' as const,
@@ -234,8 +274,15 @@ function Palette({ onClose }: { onClose: () => void }) {
         />
         <Kbd>Esc</Kbd>
       </div>
-      <div ref={listRef} id="command-list" role="listbox" className="max-h-[min(60vh,28rem)] overflow-y-auto p-2">
-        {commands.length === 0 && <p className="px-3 py-8 text-center text-sm text-zinc-400">No results</p>}
+      <div
+        ref={listRef}
+        id="command-list"
+        role="listbox"
+        className="max-h-[min(60vh,28rem)] overflow-y-auto p-2"
+      >
+        {commands.length === 0 && (
+          <p className="px-3 py-8 text-center text-sm text-zinc-400">No results</p>
+        )}
         {commands.map((c, i) => {
           const header = c.group !== lastGroup ? c.group : null;
           lastGroup = c.group;

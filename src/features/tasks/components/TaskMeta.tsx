@@ -8,8 +8,18 @@ import { PRIORITY_STYLES, PROJECT_DOT } from '../styles';
 import { PRIORITY_LABEL, RECURRENCE_LABEL, type Task } from '../types';
 
 /** The compact row of chips under a task title. Renders nothing when there is nothing to show. */
-export function TaskMeta({ task, hideDate, hideProject }: { task: Task; hideDate?: boolean; hideProject?: boolean }) {
-  const project = useTaskStore((s) => (task.projectId ? s.projects.find((p) => p.id === task.projectId) : undefined));
+export function TaskMeta({
+  task,
+  hideDate,
+  hideProject,
+}: {
+  task: Task;
+  hideDate?: boolean;
+  hideProject?: boolean;
+}) {
+  const project = useTaskStore((s) =>
+    task.projectId ? s.projects.find((p) => p.id === task.projectId) : undefined,
+  );
   const done = task.status === 'done';
   const diff = task.dueDate ? daysFromToday(task.dueDate) : null;
   const subtasksDone = task.subtasks.filter((s) => s.completed).length;
@@ -36,13 +46,20 @@ export function TaskMeta({ task, hideDate, hideProject }: { task: Task; hideDate
       </span>
     ),
     task.recurrence && (
-      <span key="repeat" className="inline-flex items-center gap-1" title={RECURRENCE_LABEL[task.recurrence]}>
+      <span
+        key="repeat"
+        className="inline-flex items-center gap-1"
+        title={RECURRENCE_LABEL[task.recurrence]}
+      >
         <Repeat className="size-3" aria-hidden />
         <span className="sr-only">{RECURRENCE_LABEL[task.recurrence]}</span>
       </span>
     ),
     task.priority !== 'none' && (
-      <span key="prio" className={cn('inline-flex items-center gap-1', PRIORITY_STYLES[task.priority].text)}>
+      <span
+        key="prio"
+        className={cn('inline-flex items-center gap-1', PRIORITY_STYLES[task.priority].text)}
+      >
         <Flag className="size-3" aria-hidden />
         <span className="sr-only">Priority:</span>
         {PRIORITY_LABEL[task.priority]}
@@ -67,12 +84,19 @@ export function TaskMeta({ task, hideDate, hideProject }: { task: Task; hideDate
       </span>
     ),
     ...task.tags.map((tag) => (
-      <Badge key={`tag-${tag}`} className="bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-300">
+      <Badge
+        key={`tag-${tag}`}
+        className="bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-300"
+      >
         #{tag}
       </Badge>
     )),
   ].filter(Boolean);
 
   if (items.length === 0) return null;
-  return <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">{items}</div>;
+  return (
+    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+      {items}
+    </div>
+  );
 }

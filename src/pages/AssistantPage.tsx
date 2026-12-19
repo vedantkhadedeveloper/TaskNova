@@ -56,12 +56,14 @@ export default function AssistantPage() {
   return (
     <div className="mx-auto flex h-full w-full max-w-3xl flex-col px-4 sm:px-6">
       <header className="flex items-center gap-3 pt-6 pb-4 lg:pt-10">
-        <div className="flex size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-500 to-fuchsia-500 text-white shadow-sm">
+        <div className="from-accent-500 flex size-10 items-center justify-center rounded-2xl bg-gradient-to-br to-fuchsia-500 text-white shadow-sm">
           <Sparkles className="size-5" aria-hidden />
         </div>
         <div className="min-w-0 flex-1">
           <h1 className="text-xl font-semibold tracking-tight">Ask Nova</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Your AI planning partner. Nova can see your open tasks.</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Your AI planning partner. Nova can see your open tasks.
+          </p>
         </div>
         {chat.length > 0 && (
           <Button variant="ghost" size="sm" icon={<Trash2 />} onClick={resetChat}>
@@ -83,7 +85,7 @@ export default function AssistantPage() {
                   type="button"
                   onClick={() => send(s)}
                   disabled={!aiEnabled}
-                  className="rounded-xl border border-zinc-200 bg-white px-4 py-3 text-left text-sm text-zinc-700 shadow-xs transition hover:border-accent-300 hover:bg-accent-50/50 disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-accent-800 dark:hover:bg-accent-950/30"
+                  className="hover:border-accent-300 hover:bg-accent-50/50 dark:hover:border-accent-800 dark:hover:bg-accent-950/30 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-left text-sm text-zinc-700 shadow-xs transition disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
                 >
                   {s}
                 </button>
@@ -105,7 +107,7 @@ export default function AssistantPage() {
       </div>
 
       <form onSubmit={onSubmit} className="sticky bottom-0 pb-4 sm:pb-6">
-        <div className="flex items-end gap-2 rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm focus-within:border-accent-500 focus-within:ring-4 focus-within:ring-accent-500/10 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="focus-within:border-accent-500 focus-within:ring-accent-500/10 flex items-end gap-2 rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm focus-within:ring-4 dark:border-zinc-800 dark:bg-zinc-900">
           <textarea
             ref={inputRef}
             value={input}
@@ -114,9 +116,13 @@ export default function AssistantPage() {
             rows={1}
             maxLength={4000}
             disabled={aiEnabled === false}
-            placeholder={aiEnabled === false ? 'AI is turned off' : 'Ask about your tasks, priorities or plans…'}
+            placeholder={
+              aiEnabled === false
+                ? 'AI is turned off'
+                : 'Ask about your tasks, priorities or plans…'
+            }
             aria-label="Message Nova"
-            className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm [field-sizing:content] placeholder:text-zinc-400 focus:outline-none"
+            className="[field-sizing:content] max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm placeholder:text-zinc-400 focus:outline-none"
           />
           <Button
             type="submit"
@@ -129,7 +135,8 @@ export default function AssistantPage() {
           </Button>
         </div>
         <p className="mt-1.5 text-center text-[11px] text-zinc-400">
-          Nova can make mistakes. Your task titles, priorities and dates are sent to the AI provider.
+          Nova can make mistakes. Your task titles, priorities and dates are sent to the AI
+          provider.
         </p>
       </form>
     </div>
@@ -144,15 +151,25 @@ function Message({ message, onRetry }: { message: ChatMessage; onRetry: () => vo
         className={cn(
           'max-w-[85%] rounded-2xl px-4 py-2.5',
           mine
-            ? 'rounded-br-md bg-accent-600 text-white dark:bg-accent-500'
+            ? 'bg-accent-600 dark:bg-accent-500 rounded-br-md text-white'
             : message.error
               ? 'rounded-bl-md border border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300'
               : 'rounded-bl-md border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900',
         )}
       >
-        {mine ? <p className="text-sm whitespace-pre-wrap">{message.content}</p> : <Markdown>{message.content}</Markdown>}
+        {mine ? (
+          <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+        ) : (
+          <Markdown>{message.content}</Markdown>
+        )}
         {message.error && (
-          <Button variant="ghost" size="sm" className="mt-1 -ml-2" icon={<RotateCcw />} onClick={onRetry}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="mt-1 -ml-2"
+            icon={<RotateCcw />}
+            onClick={onRetry}
+          >
             Retry
           </Button>
         )}

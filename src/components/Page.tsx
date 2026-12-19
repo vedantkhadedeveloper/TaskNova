@@ -21,7 +21,12 @@ export function Page({
 }) {
   useDocumentTitle(title);
   return (
-    <div className={cn('mx-auto w-full px-4 pt-6 pb-24 sm:px-6 lg:pt-10', wide ? 'max-w-6xl' : 'max-w-3xl')}>
+    <div
+      className={cn(
+        'mx-auto w-full px-4 pt-6 pb-24 sm:px-6 lg:pt-10',
+        wide ? 'max-w-6xl' : 'max-w-3xl',
+      )}
+    >
       <header className="mb-6 flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1">
           <h1 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight [&_svg]:size-6">

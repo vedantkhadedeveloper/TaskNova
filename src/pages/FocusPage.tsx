@@ -49,7 +49,9 @@ export default function FocusPage() {
   const task = tasks.find((t) => t.id === focus.taskId);
   const todaySessions = sessions.filter((s) => instantToIsoDate(s.completedAt) === today);
   const todayMinutes = todaySessions.reduce((sum, s) => sum + s.minutes, 0);
-  const taskMinutes = task ? sessions.filter((s) => s.taskId === task.id).reduce((sum, s) => sum + s.minutes, 0) : 0;
+  const taskMinutes = task
+    ? sessions.filter((s) => s.taskId === task.id).reduce((sum, s) => sum + s.minutes, 0)
+    : 0;
 
   const total = phaseMinutes(focus.phase, settings) * 60_000;
   const progress = total ? 1 - ms / total : 0;
@@ -63,9 +65,17 @@ export default function FocusPage() {
   };
 
   return (
-    <Page title="Focus" icon={<Timer className="text-rose-500" />} subtitle="Work in focused sprints with short breaks in between.">
+    <Page
+      title="Focus"
+      icon={<Timer className="text-rose-500" />}
+      subtitle="Work in focused sprints with short breaks in between."
+    >
       <Card className="flex flex-col items-center px-4 py-8 sm:py-10">
-        <div role="tablist" aria-label="Timer mode" className="flex rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
+        <div
+          role="tablist"
+          aria-label="Timer mode"
+          className="flex rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800"
+        >
           {PHASES.map((p) => (
             <button
               key={p}
@@ -87,7 +97,13 @@ export default function FocusPage() {
 
         <div className="relative my-8 size-64 sm:size-72">
           <svg viewBox="0 0 260 260" className="size-full -rotate-90" aria-hidden>
-            <circle cx="130" cy="130" r={RING_RADIUS} className="fill-none stroke-zinc-100 dark:stroke-zinc-800" strokeWidth="10" />
+            <circle
+              cx="130"
+              cy="130"
+              r={RING_RADIUS}
+              className="fill-none stroke-zinc-100 dark:stroke-zinc-800"
+              strokeWidth="10"
+            />
             <circle
               cx="130"
               cy="130"
@@ -103,7 +119,11 @@ export default function FocusPage() {
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-6xl font-semibold tracking-tight tabular-nums" role="timer" aria-live="off">
+            <span
+              className="text-6xl font-semibold tracking-tight tabular-nums"
+              role="timer"
+              aria-live="off"
+            >
               {formatClock(ms)}
             </span>
             <span className="mt-1 text-sm text-zinc-500">
@@ -113,7 +133,13 @@ export default function FocusPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" aria-label="Reset timer" onClick={focus.reset} disabled={focus.status === 'idle'}>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Reset timer"
+            onClick={focus.reset}
+            disabled={focus.status === 'idle'}
+          >
             <RotateCcw />
           </Button>
           <Button
@@ -129,13 +155,17 @@ export default function FocusPage() {
           </Button>
         </div>
 
-        <div className="mt-6 flex items-center gap-1.5" aria-label={`${focus.focusCount % LONG_BREAK_EVERY} of ${LONG_BREAK_EVERY} sessions before a long break`}>
+        <div
+          className="mt-6 flex items-center gap-1.5"
+          aria-label={`${focus.focusCount % LONG_BREAK_EVERY} of ${LONG_BREAK_EVERY} sessions before a long break`}
+        >
           {Array.from({ length: LONG_BREAK_EVERY }, (_, i) => (
             <span
               key={i}
               className={cn(
                 'size-2 rounded-full',
-                i < focus.focusCount % LONG_BREAK_EVERY || (focus.phase === 'long' && focus.focusCount > 0)
+                i < focus.focusCount % LONG_BREAK_EVERY ||
+                  (focus.phase === 'long' && focus.focusCount > 0)
                   ? 'bg-rose-500'
                   : 'bg-zinc-200 dark:bg-zinc-700',
               )}
@@ -146,7 +176,10 @@ export default function FocusPage() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-[1fr_auto]">
         <Card className="p-4">
-          <label htmlFor="focus-task" className="text-xs font-semibold tracking-wide text-zinc-500 uppercase">
+          <label
+            htmlFor="focus-task"
+            className="text-xs font-semibold tracking-wide text-zinc-500 uppercase"
+          >
             Working on
           </label>
           <Select
@@ -171,7 +204,9 @@ export default function FocusPage() {
                 label={`Complete “${task.title}”`}
               />
               <span className="min-w-0 flex-1 truncate text-sm">{task.title}</span>
-              {taskMinutes > 0 && <span className="text-xs text-zinc-500">{formatMinutes(taskMinutes)} focused</span>}
+              {taskMinutes > 0 && (
+                <span className="text-xs text-zinc-500">{formatMinutes(taskMinutes)} focused</span>
+              )}
             </div>
           )}
         </Card>

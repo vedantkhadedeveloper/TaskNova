@@ -23,7 +23,10 @@ export function ShortcutsDialog() {
         <ShortcutList title="General" items={GENERAL} />
         <ShortcutList
           title="Go to"
-          items={Object.entries(GO_SHORTCUTS).map(([key, { label }]) => [['G', key.toUpperCase()], label])}
+          items={Object.entries(GO_SHORTCUTS).map(([key, { label }]) => [
+            ['G', key.toUpperCase()],
+            label,
+          ])}
         />
       </div>
     </Dialog>

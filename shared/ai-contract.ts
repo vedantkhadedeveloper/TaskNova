@@ -20,7 +20,12 @@ export const TaskContextSchema = z.object({
   status: z.enum(STATUSES),
   dueDate: isoDate.nullable(),
   tags: z.array(z.string().max(40)).max(20),
-  estimateMinutes: z.number().int().min(0).max(24 * 60).nullable(),
+  estimateMinutes: z
+    .number()
+    .int()
+    .min(0)
+    .max(24 * 60)
+    .nullable(),
 });
 export type TaskContext = z.infer<typeof TaskContextSchema>;
 
@@ -44,7 +49,12 @@ export const AiRequestSchema = z.discriminatedUnion('action', [
   ClockSchema.extend({
     action: z.literal('plan'),
     tasks: z.array(TaskContextSchema).max(100),
-    availableMinutes: z.number().int().min(15).max(16 * 60).optional(),
+    availableMinutes: z
+      .number()
+      .int()
+      .min(15)
+      .max(16 * 60)
+      .optional(),
   }),
   ClockSchema.extend({
     action: z.literal('chat'),
@@ -71,7 +81,13 @@ export const TaskDraftSchema = z.object({
   dueTime: time.nullable().default(null),
   tags: z.array(z.string().trim().min(1).max(40)).max(10).default([]),
   subtasks: z.array(shortText(200)).max(12).default([]),
-  estimateMinutes: z.number().int().min(0).max(24 * 60).nullable().default(null),
+  estimateMinutes: z
+    .number()
+    .int()
+    .min(0)
+    .max(24 * 60)
+    .nullable()
+    .default(null),
   recurrence: z.enum(RECURRENCES).nullable().default(null),
 });
 export type TaskDraft = z.infer<typeof TaskDraftSchema>;
@@ -82,7 +98,13 @@ export const ParseResultSchema = z.object({
 
 export const BreakdownResultSchema = z.object({
   subtasks: z.array(shortText(200)).min(1).max(12),
-  estimateMinutes: z.number().int().min(0).max(24 * 60).nullable().default(null),
+  estimateMinutes: z
+    .number()
+    .int()
+    .min(0)
+    .max(24 * 60)
+    .nullable()
+    .default(null),
 });
 
 export const PlanResultSchema = z.object({

@@ -69,21 +69,31 @@ export const useFocusStore = create<FocusState>()(
       start: () => {
         const { status, pausedRemainingMs, phase } = get();
         if (status === 'running') return;
-        const remaining = status === 'paused' && pausedRemainingMs ? pausedRemainingMs : durationMs(phase);
+        const remaining =
+          status === 'paused' && pausedRemainingMs ? pausedRemainingMs : durationMs(phase);
         set({ status: 'running', endsAt: Date.now() + remaining, pausedRemainingMs: null });
       },
 
       pause: () => {
         const { status, endsAt } = get();
         if (status !== 'running' || !endsAt) return;
-        set({ status: 'paused', endsAt: null, pausedRemainingMs: Math.max(0, endsAt - Date.now()) });
+        set({
+          status: 'paused',
+          endsAt: null,
+          pausedRemainingMs: Math.max(0, endsAt - Date.now()),
+        });
       },
 
       reset: () => set({ status: 'idle', endsAt: null, pausedRemainingMs: null }),
 
       skip: () => {
         const { phase, focusCount } = get();
-        set({ phase: nextPhase(phase, focusCount), status: 'idle', endsAt: null, pausedRemainingMs: null });
+        set({
+          phase: nextPhase(phase, focusCount),
+          status: 'idle',
+          endsAt: null,
+          pausedRemainingMs: null,
+        });
       },
 
       setPhase: (phase) => set({ phase, status: 'idle', endsAt: null, pausedRemainingMs: null }),
@@ -124,7 +134,10 @@ export const useFocusStore = create<FocusState>()(
 );
 
 /** Milliseconds left in the current phase at time `now`. */
-export function remainingMs(state: Pick<FocusState, 'status' | 'endsAt' | 'pausedRemainingMs' | 'phase'>, now: number): number {
+export function remainingMs(
+  state: Pick<FocusState, 'status' | 'endsAt' | 'pausedRemainingMs' | 'phase'>,
+  now: number,
+): number {
   if (state.status === 'running' && state.endsAt) {
     return Math.min(durationMs(state.phase), Math.max(0, state.endsAt - now));
   }

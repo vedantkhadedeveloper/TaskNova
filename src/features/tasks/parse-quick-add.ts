@@ -24,30 +24,78 @@ export interface QuickAddResult {
 }
 
 const WEEKDAYS: Record<string, number> = {
-  sun: 0, sunday: 0,
-  mon: 1, monday: 1,
-  tue: 2, tues: 2, tuesday: 2,
-  wed: 3, weds: 3, wednesday: 3,
-  thu: 4, thur: 4, thurs: 4, thursday: 4,
-  fri: 5, friday: 5,
-  sat: 6, saturday: 6,
+  sun: 0,
+  sunday: 0,
+  mon: 1,
+  monday: 1,
+  tue: 2,
+  tues: 2,
+  tuesday: 2,
+  wed: 3,
+  weds: 3,
+  wednesday: 3,
+  thu: 4,
+  thur: 4,
+  thurs: 4,
+  thursday: 4,
+  fri: 5,
+  friday: 5,
+  sat: 6,
+  saturday: 6,
 };
 
 const MONTHS: Record<string, number> = {
-  jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2, apr: 3, april: 3,
-  may: 4, jun: 5, june: 5, jul: 6, july: 6, aug: 7, august: 7,
-  sep: 8, sept: 8, september: 8, oct: 9, october: 9, nov: 10, november: 10,
-  dec: 11, december: 11,
+  jan: 0,
+  january: 0,
+  feb: 1,
+  february: 1,
+  mar: 2,
+  march: 2,
+  apr: 3,
+  april: 3,
+  may: 4,
+  jun: 5,
+  june: 5,
+  jul: 6,
+  july: 6,
+  aug: 7,
+  august: 7,
+  sep: 8,
+  sept: 8,
+  september: 8,
+  oct: 9,
+  october: 9,
+  nov: 10,
+  november: 10,
+  dec: 11,
+  december: 11,
 };
 
 const PRIORITY_TOKENS: Record<string, Priority> = {
-  '!!!': 'high', '!1': 'high', '!h': 'high', '!high': 'high', '!urgent': 'high', p1: 'high',
-  '!!': 'medium', '!2': 'medium', '!m': 'medium', '!med': 'medium', '!medium': 'medium', p2: 'medium',
-  '!3': 'low', '!l': 'low', '!low': 'low', p3: 'low',
+  '!!!': 'high',
+  '!1': 'high',
+  '!h': 'high',
+  '!high': 'high',
+  '!urgent': 'high',
+  p1: 'high',
+  '!!': 'medium',
+  '!2': 'medium',
+  '!m': 'medium',
+  '!med': 'medium',
+  '!medium': 'medium',
+  p2: 'medium',
+  '!3': 'low',
+  '!l': 'low',
+  '!low': 'low',
+  p3: 'low',
 };
 
-const WEEKDAY_RE = Object.keys(WEEKDAYS).sort((a, b) => b.length - a.length).join('|');
-const MONTH_RE = Object.keys(MONTHS).sort((a, b) => b.length - a.length).join('|');
+const WEEKDAY_RE = Object.keys(WEEKDAYS)
+  .sort((a, b) => b.length - a.length)
+  .join('|');
+const MONTH_RE = Object.keys(MONTHS)
+  .sort((a, b) => b.length - a.length)
+  .join('|');
 /** Optional words that introduce a date and should be removed with it. */
 const LEAD = String.raw`(?:(?:due|by|on)\s+)?`;
 /** Token boundary that, unlike \b, works next to symbols such as # and !. */
@@ -103,10 +151,13 @@ export function parseQuickAdd(input: string, now: Date = new Date()): QuickAddRe
   });
 
   // Priority: !high, !!, p1 ... (the last one wins)
-  text = text.replace(new RegExp(`${START}(!!!|!!|![123hlm]|!high|!urgent|!med|!medium|!low|p[123])${END}`, 'gi'), (token: string) => {
-    priority = PRIORITY_TOKENS[token.toLowerCase()] ?? priority;
-    return ' ';
-  });
+  text = text.replace(
+    new RegExp(`${START}(!!!|!!|![123hlm]|!high|!urgent|!med|!medium|!low|p[123])${END}`, 'gi'),
+    (token: string) => {
+      priority = PRIORITY_TOKENS[token.toLowerCase()] ?? priority;
+      return ' ';
+    },
+  );
 
   // Estimate: ~30m, ~2h, ~1h30m, ~1.5h
   take(new RegExp(`${START}~(?:(\\d+(?:\\.\\d+)?)h)?(?:(\\d+)m(?:in)?)?${END}`, 'i'), (m) => {
@@ -118,32 +169,49 @@ export function parseQuickAdd(input: string, now: Date = new Date()): QuickAddRe
   });
 
   // Recurrence: "every day", "daily", "every weekday", "every monday", "monthly" ...
-  take(new RegExp(`${START}(?:every\\s+(day|weekday|week|month|year|${WEEKDAY_RE})|(daily|weekly|monthly|yearly|weekdays))${END}`, 'i'), (m) => {
-    const word = (m[1] ?? m[2])!.toLowerCase();
-    const map: Record<string, Recurrence> = {
-      day: 'daily', daily: 'daily',
-      weekday: 'weekdays', weekdays: 'weekdays',
-      week: 'weekly', weekly: 'weekly',
-      month: 'monthly', monthly: 'monthly',
-      year: 'yearly', yearly: 'yearly',
-    };
-    if (map[word]) {
-      recurrence = map[word];
-    } else {
-      // "every friday" repeats weekly, starting on the next Friday.
-      recurrence = 'weekly';
-      date = upcomingWeekday(today, WEEKDAYS[word]!, false);
-    }
-    return true;
-  });
+  take(
+    new RegExp(
+      `${START}(?:every\\s+(day|weekday|week|month|year|${WEEKDAY_RE})|(daily|weekly|monthly|yearly|weekdays))${END}`,
+      'i',
+    ),
+    (m) => {
+      const word = (m[1] ?? m[2])!.toLowerCase();
+      const map: Record<string, Recurrence> = {
+        day: 'daily',
+        daily: 'daily',
+        weekday: 'weekdays',
+        weekdays: 'weekdays',
+        week: 'weekly',
+        weekly: 'weekly',
+        month: 'monthly',
+        monthly: 'monthly',
+        year: 'yearly',
+        yearly: 'yearly',
+      };
+      if (map[word]) {
+        recurrence = map[word];
+      } else {
+        // "every friday" repeats weekly, starting on the next Friday.
+        recurrence = 'weekly';
+        date = upcomingWeekday(today, WEEKDAYS[word]!, false);
+      }
+      return true;
+    },
+  );
 
   // Time: "at 5pm", "5:30 pm", "17:30", "at 9", "noon"
-  take(new RegExp(`${START}(?:at\\s+)?(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm|a\\.m\\.|p\\.m\\.)${END}`, 'i'), (m) => {
-    const hour = Number(m[1]);
-    if (hour < 1 || hour > 12) return false;
-    time = toTime(to24h(hour, m[3]), Number(m[2] ?? 0));
-    return time !== null;
-  });
+  take(
+    new RegExp(
+      `${START}(?:at\\s+)?(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm|a\\.m\\.|p\\.m\\.)${END}`,
+      'i',
+    ),
+    (m) => {
+      const hour = Number(m[1]);
+      if (hour < 1 || hour > 12) return false;
+      time = toTime(to24h(hour, m[3]), Number(m[2] ?? 0));
+      return time !== null;
+    },
+  );
   if (!time) {
     take(new RegExp(`${START}(?:at\\s+)?([01]?\\d|2[0-3]):([0-5]\\d)${END}`, 'i'), (m) => {
       time = toTime(Number(m[1]), Number(m[2]));
@@ -168,34 +236,59 @@ export function parseQuickAdd(input: string, now: Date = new Date()): QuickAddRe
 
   // Dates, most specific first.
   const dateRules: Array<[RegExp, (m: RegExpExecArray) => Date | null]> = [
-    [new RegExp(`${START}${LEAD}(\\d{4})-(\\d{2})-(\\d{2})${END}`, 'i'), (m) => {
-      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-      return isValid(d) && d.getMonth() === Number(m[2]) - 1 ? d : null;
-    }],
-    [new RegExp(`${START}${LEAD}(${MONTH_RE})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?${END}`, 'i'), (m) =>
-      monthDay(today, MONTHS[m[1]!.toLowerCase()]!, Number(m[2]), m[3])],
-    [new RegExp(`${START}${LEAD}(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_RE})\\.?(?:,?\\s+(\\d{4}))?${END}`, 'i'), (m) =>
-      monthDay(today, MONTHS[m[2]!.toLowerCase()]!, Number(m[1]), m[3])],
-    [new RegExp(`${START}in\\s+(\\d{1,3}|a|an|one|two|three)\\s+(day|week|month)s?${END}`, 'i'), (m) => {
-      const words: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3 };
-      const n = words[m[1]!.toLowerCase()] ?? Number(m[1]);
-      const unit = m[2]!.toLowerCase();
-      if (unit === 'day') return addDays(today, n);
-      if (unit === 'week') return addWeeks(today, n);
-      return addMonths(today, n);
-    }],
-    [new RegExp(`${START}${LEAD}(?:(next|this)\\s+)?(${WEEKDAY_RE})${END}`, 'i'), (m) => {
-      const day = upcomingWeekday(today, WEEKDAYS[m[2]!.toLowerCase()]!, false);
-      return m[1]?.toLowerCase() === 'next' ? addWeeks(day, 1) : day;
-    }],
+    [
+      new RegExp(`${START}${LEAD}(\\d{4})-(\\d{2})-(\\d{2})${END}`, 'i'),
+      (m) => {
+        const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        return isValid(d) && d.getMonth() === Number(m[2]) - 1 ? d : null;
+      },
+    ],
+    [
+      new RegExp(
+        `${START}${LEAD}(${MONTH_RE})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?${END}`,
+        'i',
+      ),
+      (m) => monthDay(today, MONTHS[m[1]!.toLowerCase()]!, Number(m[2]), m[3]),
+    ],
+    [
+      new RegExp(
+        `${START}${LEAD}(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_RE})\\.?(?:,?\\s+(\\d{4}))?${END}`,
+        'i',
+      ),
+      (m) => monthDay(today, MONTHS[m[2]!.toLowerCase()]!, Number(m[1]), m[3]),
+    ],
+    [
+      new RegExp(`${START}in\\s+(\\d{1,3}|a|an|one|two|three)\\s+(day|week|month)s?${END}`, 'i'),
+      (m) => {
+        const words: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3 };
+        const n = words[m[1]!.toLowerCase()] ?? Number(m[1]);
+        const unit = m[2]!.toLowerCase();
+        if (unit === 'day') return addDays(today, n);
+        if (unit === 'week') return addWeeks(today, n);
+        return addMonths(today, n);
+      },
+    ],
+    [
+      new RegExp(`${START}${LEAD}(?:(next|this)\\s+)?(${WEEKDAY_RE})${END}`, 'i'),
+      (m) => {
+        const day = upcomingWeekday(today, WEEKDAYS[m[2]!.toLowerCase()]!, false);
+        return m[1]?.toLowerCase() === 'next' ? addWeeks(day, 1) : day;
+      },
+    ],
     [new RegExp(`${START}${LEAD}next\\s+week${END}`, 'i'), () => nextMonday(today)],
     [new RegExp(`${START}${LEAD}next\\s+month${END}`, 'i'), () => addMonths(today, 1)],
-    [new RegExp(`${START}${LEAD}(?:this\\s+)?weekend${END}`, 'i'), () => upcomingWeekday(today, 6, false)],
+    [
+      new RegExp(`${START}${LEAD}(?:this\\s+)?weekend${END}`, 'i'),
+      () => upcomingWeekday(today, 6, false),
+    ],
     [new RegExp(`${START}${LEAD}(tomorrow|tmrw|tmr)${END}`, 'i'), () => addDays(today, 1)],
-    [new RegExp(`${START}${LEAD}(today|tonight|tod)${END}`, 'i'), (m) => {
-      if (m[1]!.toLowerCase() === 'tonight' && !time) time = '20:00';
-      return today;
-    }],
+    [
+      new RegExp(`${START}${LEAD}(today|tonight|tod)${END}`, 'i'),
+      (m) => {
+        if (m[1]!.toLowerCase() === 'tonight' && !time) time = '20:00';
+        return today;
+      },
+    ],
   ];
   for (const [re, toDate] of date ? [] : dateRules) {
     take(re, (m) => {
@@ -210,7 +303,11 @@ export function parseQuickAdd(input: string, now: Date = new Date()): QuickAddRe
   // A time with no date means today, and so does a repeat rule with no start.
   if ((time || recurrence) && !date) date = today;
 
-  const title = text.replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim().replace(/^[,.;:]\s*/, '');
+  const title = text
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .trim()
+    .replace(/^[,.;:]\s*/, '');
 
   return {
     title: title || input.trim(),

@@ -71,8 +71,14 @@ export default defineConfig(({ mode }) => {
           // Long-lived vendor chunks: app deploys don't invalidate the framework download.
           codeSplitting: {
             groups: [
-              { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler|react-router)[\\/]/ },
-              { name: 'vendor', test: /node_modules[\\/](zod|date-fns|zustand|clsx|lucide-react)[\\/]/ },
+              {
+                name: 'react',
+                test: /node_modules[\\/](react|react-dom|scheduler|react-router)[\\/]/,
+              },
+              {
+                name: 'vendor',
+                test: /node_modules[\\/](zod|date-fns|zustand|clsx|lucide-react)[\\/]/,
+              },
             ],
           },
         },

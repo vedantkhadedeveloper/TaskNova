@@ -28,7 +28,10 @@ function chime() {
 }
 
 function announce(finished: FocusPhase) {
-  const message = finished === 'focus' ? 'Focus session complete. Time for a break!' : 'Break over. Ready to focus?';
+  const message =
+    finished === 'focus'
+      ? 'Focus session complete. Time for a break!'
+      : 'Break over. Ready to focus?';
   chime();
   toast(message, { tone: 'success', duration: 8000 });
   if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {

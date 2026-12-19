@@ -108,10 +108,22 @@ describe('parseQuickAdd', () => {
       dueDate: '2026-12-16',
       dueTime: '09:30',
     });
-    expect(parse('Water plants daily')).toMatchObject({ title: 'Water plants', recurrence: 'daily', dueDate: '2026-12-16' });
-    expect(parse('Pay rent monthly jan 1')).toMatchObject({ title: 'Pay rent', recurrence: 'monthly', dueDate: '2027-01-01' });
+    expect(parse('Water plants daily')).toMatchObject({
+      title: 'Water plants',
+      recurrence: 'daily',
+      dueDate: '2026-12-16',
+    });
+    expect(parse('Pay rent monthly jan 1')).toMatchObject({
+      title: 'Pay rent',
+      recurrence: 'monthly',
+      dueDate: '2027-01-01',
+    });
     // "every friday" starts on the next Friday and repeats weekly.
-    expect(parse('Review week every friday')).toMatchObject({ title: 'Review week', recurrence: 'weekly', dueDate: '2026-12-18' });
+    expect(parse('Review week every friday')).toMatchObject({
+      title: 'Review week',
+      recurrence: 'weekly',
+      dueDate: '2026-12-18',
+    });
     expect(parse('Every Monday is great').recurrence).toBe('weekly');
   });
 });

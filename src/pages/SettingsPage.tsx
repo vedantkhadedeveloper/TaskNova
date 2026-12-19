@@ -6,7 +6,11 @@ import { Card } from '@/components/ui/misc';
 import { cn } from '@/lib/cn';
 import { toIsoDate } from '@/lib/dates';
 import { AiNotice } from '@/features/ai/AiNotice';
-import { useTaskStore, type Settings as SettingsShape, type ThemePreference } from '@/stores/task-store';
+import {
+  useTaskStore,
+  type Settings as SettingsShape,
+  type ThemePreference,
+} from '@/stores/task-store';
 import { toast, useUiStore } from '@/stores/ui-store';
 
 const THEMES: Array<{ value: ThemePreference; label: string; icon: ReactNode }> = [
@@ -25,7 +29,11 @@ export default function SettingsPage() {
       <div className="flex flex-col gap-4">
         <Section title="Appearance">
           <Row label="Theme">
-            <div role="radiogroup" aria-label="Theme" className="flex rounded-lg bg-zinc-100 p-0.5 dark:bg-zinc-800">
+            <div
+              role="radiogroup"
+              aria-label="Theme"
+              className="flex rounded-lg bg-zinc-100 p-0.5 dark:bg-zinc-800"
+            >
               {THEMES.map((t) => (
                 <button
                   key={t.value}
@@ -49,10 +57,24 @@ export default function SettingsPage() {
         </Section>
 
         <Section title="Goals & focus">
-          <NumberRow label="Daily goal" hint="Tasks you aim to finish each day." unit="tasks" field="dailyGoal" min={1} max={100} />
+          <NumberRow
+            label="Daily goal"
+            hint="Tasks you aim to finish each day."
+            unit="tasks"
+            field="dailyGoal"
+            min={1}
+            max={100}
+          />
           <NumberRow label="Focus session" unit="min" field="focusMinutes" min={1} max={180} />
           <NumberRow label="Short break" unit="min" field="shortBreakMinutes" min={1} max={60} />
-          <NumberRow label="Long break" hint="Every 4th break." unit="min" field="longBreakMinutes" min={1} max={120} />
+          <NumberRow
+            label="Long break"
+            hint="Every 4th break."
+            unit="min"
+            field="longBreakMinutes"
+            min={1}
+            max={120}
+          />
         </Section>
 
         <Section
@@ -71,8 +93,17 @@ export default function SettingsPage() {
                   : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400',
               )}
             >
-              <span className={cn('size-1.5 rounded-full', aiStatus?.enabled ? 'bg-emerald-500' : 'bg-zinc-400')} />
-              {aiStatus === null ? 'Checking…' : aiStatus.enabled ? `Connected · ${aiStatus.model}` : 'Not configured'}
+              <span
+                className={cn(
+                  'size-1.5 rounded-full',
+                  aiStatus?.enabled ? 'bg-emerald-500' : 'bg-zinc-400',
+                )}
+              />
+              {aiStatus === null
+                ? 'Checking…'
+                : aiStatus.enabled
+                  ? `Connected · ${aiStatus.model}`
+                  : 'Not configured'}
             </span>
           </Row>
           {aiStatus && !aiStatus.enabled && (
@@ -81,8 +112,9 @@ export default function SettingsPage() {
             </div>
           )}
           <p className="px-5 pb-4 text-xs text-zinc-500">
-            AI requests go through this app&apos;s server; your API key never reaches the browser. Only the task details
-            needed for a request are sent (titles, dates, priorities, tags; never notes unless you break down a task).
+            AI requests go through this app&apos;s server; your API key never reaches the browser.
+            Only the task details needed for a request are sent (titles, dates, priorities, tags;
+            never notes unless you break down a task).
           </p>
         </Section>
 
@@ -95,7 +127,9 @@ export default function SettingsPage() {
 function Section({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
     <Card>
-      <h2 className="border-b border-zinc-100 px-5 py-3 text-sm font-semibold dark:border-zinc-800">{title}</h2>
+      <h2 className="border-b border-zinc-100 px-5 py-3 text-sm font-semibold dark:border-zinc-800">
+        {title}
+      </h2>
       <div className="divide-y divide-zinc-100 dark:divide-zinc-800">{children}</div>
     </Card>
   );
@@ -113,7 +147,9 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
   );
 }
 
-type NumericField = { [K in keyof SettingsShape]: SettingsShape[K] extends number ? K : never }[keyof SettingsShape];
+type NumericField = {
+  [K in keyof SettingsShape]: SettingsShape[K] extends number ? K : never;
+}[keyof SettingsShape];
 
 function NumberRow({
   label,
@@ -159,7 +195,7 @@ function NumberRow({
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => e.key === 'Enter' && commit()}
-          className="h-8 w-20 rounded-lg border border-zinc-200 bg-white px-2 text-right text-sm tabular-nums focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900"
+          className="focus:border-accent-500 focus:ring-accent-500/20 h-8 w-20 rounded-lg border border-zinc-200 bg-white px-2 text-right text-sm tabular-nums focus:ring-2 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900"
         />
         <span className="w-10 text-xs text-zinc-500">{unit}</span>
       </div>
@@ -243,7 +279,10 @@ function DataSection() {
           />
         </div>
       </Row>
-      <Row label="Delete everything" hint="Removes all tasks, projects, focus history and settings from this device.">
+      <Row
+        label="Delete everything"
+        hint="Removes all tasks, projects, focus history and settings from this device."
+      >
         {confirmReset ? (
           <div className="flex gap-2">
             <Button size="sm" variant="ghost" onClick={() => setConfirmReset(false)}>
@@ -254,7 +293,12 @@ function DataSection() {
             </Button>
           </div>
         ) : (
-          <Button size="sm" variant="ghost" className="text-red-600 dark:text-red-400" onClick={() => setConfirmReset(true)}>
+          <Button
+            size="sm"
+            variant="ghost"
+            className="text-red-600 dark:text-red-400"
+            onClick={() => setConfirmReset(true)}
+          >
             Delete all data
           </Button>
         )}

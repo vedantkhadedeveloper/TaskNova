@@ -10,7 +10,15 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { createId } from '@/lib/id';
 import { todayIso } from '@/lib/dates';
 import { nextOccurrence } from '@/features/tasks/recurrence';
-import type { NewTask, Project, ProjectColor, Status, Subtask, Task, TaskPatch } from '@/features/tasks/types';
+import type {
+  NewTask,
+  Project,
+  ProjectColor,
+  Status,
+  Subtask,
+  Task,
+  TaskPatch,
+} from '@/features/tasks/types';
 import { seedTasks } from './seed';
 import { PersistedDataSchema, type PersistedData } from './schema';
 
@@ -173,7 +181,8 @@ export const useTaskStore = create<TaskStore>()(
 
         setStatus: (id, status) => mapTask(id, (t) => withStatus(t, status)),
 
-        toggleTask: (id) => mapTask(id, (t) => withStatus(t, t.status === 'done' ? 'todo' : 'done')),
+        toggleTask: (id) =>
+          mapTask(id, (t) => withStatus(t, t.status === 'done' ? 'todo' : 'done')),
 
         completeTask: (id) => {
           const task = get().tasks.find((t) => t.id === id);
@@ -254,14 +263,21 @@ export const useTaskStore = create<TaskStore>()(
         renameSubtask: (taskId, subtaskId, title) => {
           const trimmed = title.trim();
           if (!trimmed) return get().deleteSubtask(taskId, subtaskId);
-          mapSubtasks(taskId, (subs) => subs.map((s) => (s.id === subtaskId ? { ...s, title: trimmed } : s)));
+          mapSubtasks(taskId, (subs) =>
+            subs.map((s) => (s.id === subtaskId ? { ...s, title: trimmed } : s)),
+          );
         },
 
         deleteSubtask: (taskId, subtaskId) =>
           mapSubtasks(taskId, (subs) => subs.filter((s) => s.id !== subtaskId)),
 
         addProject: (name, color) => {
-          const project: Project = { id: createId(), name: name.trim(), color, createdAt: nowIso() };
+          const project: Project = {
+            id: createId(),
+            name: name.trim(),
+            color,
+            createdAt: nowIso(),
+          };
           set((s) => ({ projects: [...s.projects, project] }));
           return project;
         },
@@ -291,7 +307,14 @@ export const useTaskStore = create<TaskStore>()(
 
         exportData: () => {
           const { tasks, projects, focusSessions, settings } = get();
-          return { version: STORAGE_VERSION, exportedAt: nowIso(), tasks, projects, focusSessions, settings };
+          return {
+            version: STORAGE_VERSION,
+            exportedAt: nowIso(),
+            tasks,
+            projects,
+            focusSessions,
+            settings,
+          };
         },
 
         importData: (raw) => {

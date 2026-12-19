@@ -32,7 +32,9 @@ function ProjectForm({ project, onDone }: { project?: Project; onDone: () => voi
   const [confirmDelete, setConfirmDelete] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const taskCount = useTaskStore((s) => (project ? s.tasks.filter((t) => t.projectId === project.id).length : 0));
+  const taskCount = useTaskStore((s) =>
+    project ? s.tasks.filter((t) => t.projectId === project.id).length : 0,
+  );
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -71,7 +73,9 @@ function ProjectForm({ project, onDone }: { project?: Project; onDone: () => voi
         )}
       </Field>
       <fieldset>
-        <legend className="mb-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400">Color</legend>
+        <legend className="mb-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+          Color
+        </legend>
         <div className="flex gap-2">
           {PROJECT_COLORS.map((c) => (
             <button

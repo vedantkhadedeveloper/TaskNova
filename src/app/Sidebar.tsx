@@ -70,7 +70,7 @@ export function Sidebar() {
         <button
           type="button"
           onClick={() => openQuickAdd()}
-          className="flex h-9 items-center gap-2 rounded-lg bg-accent-600 px-3 text-sm font-medium text-white shadow-sm transition hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400"
+          className="bg-accent-600 hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400 flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium text-white shadow-sm transition"
         >
           <Plus className="size-4" aria-hidden />
           Add task
@@ -90,7 +90,13 @@ export function Sidebar() {
         </button>
       </div>
 
-      <NavItem to="/today" icon={<Star />} label="Today" count={counts.today} alert={counts.overdue > 0} />
+      <NavItem
+        to="/today"
+        icon={<Star />}
+        label="Today"
+        count={counts.today}
+        alert={counts.overdue > 0}
+      />
       <NavItem to="/inbox" icon={<Inbox />} label="Inbox" count={counts.inbox} />
       <NavItem to="/upcoming" icon={<CalendarDays />} label="Upcoming" />
       <NavItem to="/board" icon={<Columns3 />} label="Board" />
@@ -101,7 +107,7 @@ export function Sidebar() {
         icon={<Sparkles className="text-fuchsia-500" />}
         label="Ask Nova"
         badge={
-          <span className="rounded bg-gradient-to-r from-accent-500 to-fuchsia-500 px-1.5 py-px text-[10px] font-semibold text-white">
+          <span className="from-accent-500 rounded bg-gradient-to-r to-fuchsia-500 px-1.5 py-px text-[10px] font-semibold text-white">
             AI
           </span>
         }
@@ -182,7 +188,9 @@ function SidebarSection({
   return (
     <div className="mt-5">
       <div className="mb-1 flex items-center px-3">
-        <h2 className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">{title}</h2>
+        <h2 className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
+          {title}
+        </h2>
         <div className="ml-auto">{action}</div>
       </div>
       <div className="flex flex-col gap-0.5">{children}</div>

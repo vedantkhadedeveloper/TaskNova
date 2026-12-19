@@ -69,10 +69,10 @@ export function DayPlanCard({ today }: { today: string }) {
   return (
     <section
       aria-labelledby="plan-heading"
-      className="relative mb-8 overflow-hidden rounded-2xl border border-accent-200/70 bg-gradient-to-br from-accent-50 via-white to-fuchsia-50 p-5 dark:border-accent-900/60 dark:from-accent-950/60 dark:via-zinc-900 dark:to-fuchsia-950/40"
+      className="border-accent-200/70 from-accent-50 dark:border-accent-900/60 dark:from-accent-950/60 relative mb-8 overflow-hidden rounded-2xl border bg-gradient-to-br via-white to-fuchsia-50 p-5 dark:via-zinc-900 dark:to-fuchsia-950/40"
     >
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-500 to-fuchsia-500 text-white shadow-sm">
+        <div className="from-accent-500 flex size-9 items-center justify-center rounded-xl bg-gradient-to-br to-fuchsia-500 text-white shadow-sm">
           <Sparkles className="size-4" aria-hidden />
         </div>
         <div className="min-w-0 flex-1">
@@ -132,8 +132,10 @@ export function DayPlanCard({ today }: { today: string }) {
       )}
 
       {current && (
-        <div className="mt-4 animate-fade-in">
-          <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{current.summary}</p>
+        <div className="animate-fade-in mt-4">
+          <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+            {current.summary}
+          </p>
           {planned.length > 0 && (
             <div className="mt-3 rounded-xl bg-white/70 p-1 ring-1 ring-zinc-900/5 dark:bg-zinc-900/60 dark:ring-white/5">
               <TaskList tasks={planned} />

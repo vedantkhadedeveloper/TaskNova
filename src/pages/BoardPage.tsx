@@ -60,7 +60,11 @@ export default function BoardPage() {
       if (status === 'done') {
         list = [...list].sort((a, b) => ((a.completedAt ?? '') < (b.completedAt ?? '') ? 1 : -1));
       }
-      return { status, total: list.length, tasks: status === 'done' ? list.slice(0, DONE_LIMIT) : list };
+      return {
+        status,
+        total: list.length,
+        tasks: status === 'done' ? list.slice(0, DONE_LIMIT) : list,
+      };
     });
   }, [tasks, projectFilter]);
 
@@ -84,7 +88,11 @@ export default function BoardPage() {
     if (!target) return;
     // Index within the full column, so filtering by project never scrambles hidden tasks.
     const fullColumn = selectColumn(tasks, target.status).filter((t) => t.id !== id);
-    moveTask(id, target.status, fullColumn.findIndex((t) => t.id === overId));
+    moveTask(
+      id,
+      target.status,
+      fullColumn.findIndex((t) => t.id === overId),
+    );
   };
 
   return (
@@ -124,7 +132,9 @@ export default function BoardPage() {
               status={col.status}
               tasks={col.tasks}
               total={col.total}
-              projectId={projectFilter === 'all' || projectFilter === 'inbox' ? null : projectFilter}
+              projectId={
+                projectFilter === 'all' || projectFilter === 'inbox' ? null : projectFilter
+              }
             />
           ))}
         </div>
@@ -157,7 +167,9 @@ function Column({
       aria-label={STATUS_LABEL[status]}
       className={cn(
         'flex min-h-48 flex-col rounded-2xl border bg-zinc-100/60 p-2 transition-colors dark:bg-zinc-900/40',
-        isOver ? 'border-accent-400 bg-accent-50/60 dark:border-accent-700 dark:bg-accent-950/30' : 'border-transparent',
+        isOver
+          ? 'border-accent-400 bg-accent-50/60 dark:border-accent-700 dark:bg-accent-950/30'
+          : 'border-transparent',
       )}
     >
       <header className="flex h-9 items-center gap-2 px-2 pt-1 pb-2">
@@ -202,7 +214,12 @@ function Column({
 }
 
 const Card = memo(function Card({ task }: { task: Task }) {
-  const { attributes, listeners, setNodeRef: setDragRef, isDragging } = useDraggable({ id: task.id });
+  const {
+    attributes,
+    listeners,
+    setNodeRef: setDragRef,
+    isDragging,
+  } = useDraggable({ id: task.id });
   const { setNodeRef: setDropRef, isOver } = useDroppable({ id: task.id });
   const selectTask = useUiStore((s) => s.selectTask);
 
@@ -215,7 +232,10 @@ const Card = memo(function Card({ task }: { task: Task }) {
       className={cn('relative touch-manipulation', isDragging && 'opacity-30')}
     >
       {isOver && !isDragging && (
-        <div className="absolute -top-1.5 right-2 left-2 h-0.5 rounded-full bg-accent-500" aria-hidden />
+        <div
+          className="bg-accent-500 absolute -top-1.5 right-2 left-2 h-0.5 rounded-full"
+          aria-hidden
+        />
       )}
       <div
         {...listeners}
@@ -243,7 +263,7 @@ function CardBody({ task, overlay }: { task: Task; overlay?: boolean }) {
     <div
       className={cn(
         'flex items-start gap-2.5 rounded-xl border border-zinc-200/80 bg-white p-3 shadow-xs transition hover:border-zinc-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700',
-        overlay && 'rotate-2 shadow-xl ring-2 ring-accent-500/40',
+        overlay && 'ring-accent-500/40 rotate-2 shadow-xl ring-2',
       )}
     >
       <div className="pt-0.5" onPointerDown={(e) => e.stopPropagation()}>
@@ -255,7 +275,9 @@ function CardBody({ task, overlay }: { task: Task; overlay?: boolean }) {
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className={cn('text-sm leading-5 break-words', done && 'text-zinc-400 line-through')}>{task.title}</p>
+        <p className={cn('text-sm leading-5 break-words', done && 'text-zinc-400 line-through')}>
+          {task.title}
+        </p>
         <TaskMeta task={task} />
       </div>
     </div>

@@ -68,7 +68,8 @@ function TaskEditor({ task, onClose }: { task: Task; onClose: () => void }) {
   const { toggle, remove } = useTaskActions();
   const navigate = useNavigate();
   const done = task.status === 'done';
-  const update = (patch: Parameters<typeof store.updateTask>[1]) => store.updateTask(task.id, patch);
+  const update = (patch: Parameters<typeof store.updateTask>[1]) =>
+    store.updateTask(task.id, patch);
 
   const duplicate = () => {
     const copy = store.addTask({
@@ -104,7 +105,13 @@ function TaskEditor({ task, onClose }: { task: Task; onClose: () => void }) {
           >
             <Timer />
           </Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Duplicate task" title="Duplicate" onClick={duplicate}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Duplicate task"
+            title="Duplicate"
+            onClick={duplicate}
+          >
             <Copy />
           </Button>
           <Button
@@ -133,11 +140,7 @@ function TaskEditor({ task, onClose }: { task: Task; onClose: () => void }) {
               label={done ? 'Mark as not done' : 'Complete task'}
             />
           </div>
-          <TitleEditor
-            value={task.title}
-            done={done}
-            onSave={(title) => update({ title })}
-          />
+          <TitleEditor value={task.title} done={done} onSave={(title) => update({ title })} />
         </div>
 
         <dl className="mt-5 grid grid-cols-[7.5rem_1fr] items-center gap-x-3 gap-y-2.5 text-sm">
@@ -206,7 +209,9 @@ function TaskEditor({ task, onClose }: { task: Task; onClose: () => void }) {
             <Select
               aria-label="Estimate"
               value={task.estimateMinutes ?? ''}
-              onChange={(e) => update({ estimateMinutes: e.target.value ? Number(e.target.value) : null })}
+              onChange={(e) =>
+                update({ estimateMinutes: e.target.value ? Number(e.target.value) : null })
+              }
               className="h-8"
             >
               <option value="">No estimate</option>
@@ -249,7 +254,15 @@ function Prop({ icon, label, children }: { icon: ReactNode; label: string; child
   );
 }
 
-function TitleEditor({ value, done, onSave }: { value: string; done: boolean; onSave: (v: string) => void }) {
+function TitleEditor({
+  value,
+  done,
+  onSave,
+}: {
+  value: string;
+  done: boolean;
+  onSave: (v: string) => void;
+}) {
   const [draft, setDraft] = useState(value);
   const ref = useRef<HTMLTextAreaElement>(null);
 
@@ -289,9 +302,19 @@ function TitleEditor({ value, done, onSave }: { value: string; done: boolean; on
   );
 }
 
-function StatusPicker({ value, onChange }: { value: Task['status']; onChange: (s: Task['status']) => void }) {
+function StatusPicker({
+  value,
+  onChange,
+}: {
+  value: Task['status'];
+  onChange: (s: Task['status']) => void;
+}) {
   return (
-    <div role="radiogroup" aria-label="Status" className="flex rounded-lg bg-zinc-100 p-0.5 dark:bg-zinc-800">
+    <div
+      role="radiogroup"
+      aria-label="Status"
+      className="flex rounded-lg bg-zinc-100 p-0.5 dark:bg-zinc-800"
+    >
       {STATUSES.map((s) => (
         <button
           key={s}
@@ -313,7 +336,13 @@ function StatusPicker({ value, onChange }: { value: Task['status']; onChange: (s
   );
 }
 
-function PriorityPicker({ value, onChange }: { value: Task['priority']; onChange: (p: Task['priority']) => void }) {
+function PriorityPicker({
+  value,
+  onChange,
+}: {
+  value: Task['priority'];
+  onChange: (p: Task['priority']) => void;
+}) {
   return (
     <div role="radiogroup" aria-label="Priority" className="flex flex-wrap gap-1">
       {[...PRIORITIES].reverse().map((p) => (
@@ -360,18 +389,18 @@ function TagEditor({ tags, onChange }: { tags: string[]; onChange: (tags: string
   };
 
   return (
-    <div className="flex min-h-8 flex-wrap items-center gap-1 rounded-lg border border-zinc-200 px-1.5 py-1 focus-within:border-accent-500 focus-within:ring-2 focus-within:ring-accent-500/20 dark:border-zinc-800">
+    <div className="focus-within:border-accent-500 focus-within:ring-accent-500/20 flex min-h-8 flex-wrap items-center gap-1 rounded-lg border border-zinc-200 px-1.5 py-1 focus-within:ring-2 dark:border-zinc-800">
       {tags.map((tag) => (
         <span
           key={tag}
-          className="inline-flex items-center gap-0.5 rounded-md bg-accent-50 py-0.5 pr-0.5 pl-1.5 text-xs font-medium text-accent-700 dark:bg-accent-950 dark:text-accent-300"
+          className="bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-300 inline-flex items-center gap-0.5 rounded-md py-0.5 pr-0.5 pl-1.5 text-xs font-medium"
         >
           #{tag}
           <button
             type="button"
             aria-label={`Remove tag ${tag}`}
             onClick={() => onChange(tags.filter((t) => t !== tag))}
-            className="rounded p-0.5 hover:bg-accent-100 dark:hover:bg-accent-900"
+            className="hover:bg-accent-100 dark:hover:bg-accent-900 rounded p-0.5"
           >
             <X className="size-3" />
           </button>
@@ -394,7 +423,10 @@ function NotesEditor({ value, onSave }: { value: string; onSave: (v: string) => 
   const [draft, setDraft] = useState(value);
   return (
     <div className="mt-6">
-      <label htmlFor="task-notes" className="mb-1.5 block text-xs font-semibold tracking-wide text-zinc-500 uppercase">
+      <label
+        htmlFor="task-notes"
+        className="mb-1.5 block text-xs font-semibold tracking-wide text-zinc-500 uppercase"
+      >
         Notes
       </label>
       <Textarea
@@ -425,14 +457,20 @@ function Subtasks({ task }: { task: Task }) {
   const breakdown = async () => {
     setBusy(true);
     try {
-      const result = await callAi({ action: 'breakdown', title: task.title, notes: task.notes || undefined });
+      const result = await callAi({
+        action: 'breakdown',
+        title: task.title,
+        notes: task.notes || undefined,
+      });
       store.addSubtasks(task.id, result.subtasks);
       if (!task.estimateMinutes && result.estimateMinutes) {
         store.updateTask(task.id, { estimateMinutes: result.estimateMinutes });
       }
       toast(`Nova added ${result.subtasks.length} steps`, { tone: 'success' });
     } catch (e) {
-      toast(e instanceof AiError ? e.message : 'Could not break this task down.', { tone: 'error' });
+      toast(e instanceof AiError ? e.message : 'Could not break this task down.', {
+        tone: 'error',
+      });
     } finally {
       setBusy(false);
     }
@@ -441,7 +479,10 @@ function Subtasks({ task }: { task: Task }) {
   return (
     <section className="mt-6" aria-labelledby="subtasks-heading">
       <div className="mb-2 flex items-center gap-2">
-        <h3 id="subtasks-heading" className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-zinc-500 uppercase">
+        <h3
+          id="subtasks-heading"
+          className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-zinc-500 uppercase"
+        >
           <ListChecks className="size-3.5" aria-hidden />
           Subtasks
         </h3>
@@ -467,7 +508,7 @@ function Subtasks({ task }: { task: Task }) {
       {task.subtasks.length > 0 && (
         <div className="mb-2 h-1 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
           <div
-            className="h-full bg-accent-500 transition-[width]"
+            className="bg-accent-500 h-full transition-[width]"
             style={{ width: `${(done / task.subtasks.length) * 100}%` }}
           />
         </div>
@@ -475,7 +516,10 @@ function Subtasks({ task }: { task: Task }) {
 
       <ul className="flex flex-col">
         {task.subtasks.map((sub) => (
-          <li key={sub.id} className="group flex items-center gap-2.5 rounded-lg px-1 py-1 hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+          <li
+            key={sub.id}
+            className="group flex items-center gap-2.5 rounded-lg px-1 py-1 hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
+          >
             <TaskCheckbox
               size="sm"
               checked={sub.completed}
@@ -486,7 +530,9 @@ function Subtasks({ task }: { task: Task }) {
             <input
               defaultValue={sub.title}
               aria-label="Subtask title"
-              onBlur={(e) => e.target.value !== sub.title && store.renameSubtask(task.id, sub.id, e.target.value)}
+              onBlur={(e) =>
+                e.target.value !== sub.title && store.renameSubtask(task.id, sub.id, e.target.value)
+              }
               onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
               className={cn(
                 'min-w-0 flex-1 bg-transparent text-sm focus:outline-none',

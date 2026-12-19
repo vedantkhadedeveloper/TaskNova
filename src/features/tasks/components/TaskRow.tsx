@@ -45,13 +45,14 @@ export const TaskRow = memo(function TaskRow({
           <span
             className={cn(
               'block text-sm leading-5 break-words',
-              done && 'text-zinc-400 line-through decoration-zinc-300 dark:text-zinc-500 dark:decoration-zinc-600',
+              done &&
+                'text-zinc-400 line-through decoration-zinc-300 dark:text-zinc-500 dark:decoration-zinc-600',
             )}
           >
             {task.title}
           </span>
           {task.status === 'in_progress' && (
-            <span className="mt-0.5 inline-block text-[11px] font-medium text-accent-600 dark:text-accent-400">
+            <span className="text-accent-600 dark:text-accent-400 mt-0.5 inline-block text-[11px] font-medium">
               In progress
             </span>
           )}
@@ -71,7 +72,15 @@ export const TaskRow = memo(function TaskRow({
   );
 });
 
-export function TaskList({ tasks, hideDate, hideProject }: { tasks: readonly Task[]; hideDate?: boolean; hideProject?: boolean }) {
+export function TaskList({
+  tasks,
+  hideDate,
+  hideProject,
+}: {
+  tasks: readonly Task[];
+  hideDate?: boolean;
+  hideProject?: boolean;
+}) {
   return (
     <ul className="flex flex-col">
       {tasks.map((task) => (

@@ -55,7 +55,10 @@ interface UiState {
   closeQuickAdd: () => void;
   selectTask: (id: string | null) => void;
   setMobileNavOpen: (open: boolean) => void;
-  toast: (message: string, options?: Partial<Omit<Toast, 'id' | 'message'>> & { duration?: number }) => void;
+  toast: (
+    message: string,
+    options?: Partial<Omit<Toast, 'id' | 'message'>> & { duration?: number },
+  ) => void;
   dismissToast: (id: string) => void;
   setAiStatus: (status: AiStatus) => void;
   pushChat: (message: Omit<ChatMessage, 'id'>) => void;
@@ -95,4 +98,5 @@ export const useUiStore = create<UiState>()((set, get) => ({
   setDayPlan: (dayPlan) => set({ dayPlan }),
 }));
 
-export const toast = (...args: Parameters<UiState['toast']>) => useUiStore.getState().toast(...args);
+export const toast = (...args: Parameters<UiState['toast']>) =>
+  useUiStore.getState().toast(...args);

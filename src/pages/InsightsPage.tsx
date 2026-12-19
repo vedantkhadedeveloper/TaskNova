@@ -82,7 +82,11 @@ export default function InsightsPage() {
       icon={<BarChart3 className="text-emerald-500" />}
       subtitle="How your work is going, computed on this device."
       actions={
-        <div role="radiogroup" aria-label="Time range" className="flex rounded-lg bg-zinc-100 p-0.5 dark:bg-zinc-800">
+        <div
+          role="radiogroup"
+          aria-label="Time range"
+          className="flex rounded-lg bg-zinc-100 p-0.5 dark:bg-zinc-800"
+        >
           {RANGES.map((r) => (
             <button
               key={r}
@@ -104,9 +108,22 @@ export default function InsightsPage() {
       }
     >
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatTile icon={<CheckCircle2 className="text-emerald-500" />} label={`Completed · ${range}d`} value={stats.completedInRange} />
-        <StatTile icon={<Flame className="text-orange-500" />} label="Current streak" value={`${stats.streak}d`} hint={`Best ${stats.best}d`} />
-        <StatTile icon={<Timer className="text-rose-500" />} label={`Focus · ${range}d`} value={formatMinutes(stats.focusInRange)} />
+        <StatTile
+          icon={<CheckCircle2 className="text-emerald-500" />}
+          label={`Completed · ${range}d`}
+          value={stats.completedInRange}
+        />
+        <StatTile
+          icon={<Flame className="text-orange-500" />}
+          label="Current streak"
+          value={`${stats.streak}d`}
+          hint={`Best ${stats.best}d`}
+        />
+        <StatTile
+          icon={<Timer className="text-rose-500" />}
+          label={`Focus · ${range}d`}
+          value={formatMinutes(stats.focusInRange)}
+        />
         <StatTile
           icon={<AlertTriangle className={stats.overdue ? 'text-red-500' : 'text-zinc-400'} />}
           label="Open tasks"
@@ -117,7 +134,10 @@ export default function InsightsPage() {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Card className="p-5">
-          <ChartHeader title="Tasks completed" value={`${stats.completedInRange} in ${range} days`} />
+          <ChartHeader
+            title="Tasks completed"
+            value={`${stats.completedInRange} in ${range} days`}
+          />
           <BarChart
             data={stats.perDay}
             caption={`Tasks completed per day over the last ${range} days`}
@@ -126,7 +146,10 @@ export default function InsightsPage() {
           />
         </Card>
         <Card className="p-5">
-          <ChartHeader title="Focus time" value={`${formatMinutes(stats.focusInRange)} in ${range} days`} />
+          <ChartHeader
+            title="Focus time"
+            value={`${formatMinutes(stats.focusInRange)} in ${range} days`}
+          />
           <BarChart
             data={stats.focus}
             caption={`Focus minutes per day over the last ${range} days`}
@@ -141,13 +164,21 @@ export default function InsightsPage() {
           <Trophy className="size-4 text-amber-500" aria-hidden /> Project progress
         </h2>
         {stats.projectRows.length === 0 ? (
-          <p className="text-sm text-zinc-500">Create projects and add tasks to see progress here.</p>
+          <p className="text-sm text-zinc-500">
+            Create projects and add tasks to see progress here.
+          </p>
         ) : (
           <ul className="space-y-3">
             {stats.projectRows.map(({ project, total, done }) => (
-              <li key={project.id} className="grid grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 text-sm">
+              <li
+                key={project.id}
+                className="grid grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 text-sm"
+              >
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className={cn('size-2 shrink-0 rounded-full', PROJECT_DOT[project.color])} aria-hidden />
+                  <span
+                    className={cn('size-2 shrink-0 rounded-full', PROJECT_DOT[project.color])}
+                    aria-hidden
+                  />
                   <span className="truncate">{project.name}</span>
                 </span>
                 <div
@@ -157,7 +188,10 @@ export default function InsightsPage() {
                   aria-valuenow={done}
                   aria-valuemax={total}
                 >
-                  <div className="h-full rounded-full bg-accent-500" style={{ width: `${(done / total) * 100}%` }} />
+                  <div
+                    className="bg-accent-500 h-full rounded-full"
+                    style={{ width: `${(done / total) * 100}%` }}
+                  />
                 </div>
                 <span className="text-xs text-zinc-500 tabular-nums">
                   {done}/{total}
@@ -180,7 +214,17 @@ function ChartHeader({ title, value }: { title: string; value: string }) {
   );
 }
 
-function StatTile({ icon, label, value, hint }: { icon: ReactNode; label: string; value: ReactNode; hint?: string }) {
+function StatTile({
+  icon,
+  label,
+  value,
+  hint,
+}: {
+  icon: ReactNode;
+  label: string;
+  value: ReactNode;
+  hint?: string;
+}) {
   return (
     <Card className="p-4">
       <div className="flex items-center gap-2 text-xs text-zinc-500 [&_svg]:size-4">

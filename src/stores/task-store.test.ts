@@ -5,12 +5,21 @@ import { todayIso } from '@/lib/dates';
 const store = () => useTaskStore.getState();
 
 beforeEach(() => {
-  useTaskStore.setState({ tasks: [], projects: [], focusSessions: [], settings: { ...DEFAULT_SETTINGS } });
+  useTaskStore.setState({
+    tasks: [],
+    projects: [],
+    focusSessions: [],
+    settings: { ...DEFAULT_SETTINGS },
+  });
 });
 
 describe('task store', () => {
   it('creates tasks with sane defaults and normalized tags', () => {
-    const task = store().addTask({ title: '  Write report  ', tags: ['Work', 'work', ' '], subtasks: ['A', ''] });
+    const task = store().addTask({
+      title: '  Write report  ',
+      tags: ['Work', 'work', ' '],
+      subtasks: ['A', ''],
+    });
     expect(task).toMatchObject({
       title: 'Write report',
       status: 'todo',
@@ -112,11 +121,21 @@ describe('task store', () => {
 
   it('schedules the next occurrence when a recurring task is completed', () => {
     const today = todayIso();
-    const t = store().addTask({ title: 'Water plants', dueDate: today, recurrence: 'daily', tags: ['home'] });
+    const t = store().addTask({
+      title: 'Water plants',
+      dueDate: today,
+      recurrence: 'daily',
+      tags: ['home'],
+    });
     const next = store().completeTask(t.id)!;
     expect(next).toBeDefined();
     expect(next.dueDate! > today).toBe(true);
-    expect(next).toMatchObject({ title: 'Water plants', recurrence: 'daily', status: 'todo', tags: ['home'] });
+    expect(next).toMatchObject({
+      title: 'Water plants',
+      recurrence: 'daily',
+      status: 'todo',
+      tags: ['home'],
+    });
     const done = store().tasks.find((x) => x.id === t.id)!;
     expect(done.status).toBe('done');
     expect(done.recurrence).toBeNull();

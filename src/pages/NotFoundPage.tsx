@@ -10,7 +10,10 @@ export function NotFoundPage() {
         icon={<Compass />}
         title="This page does not exist"
         action={
-          <Link to="/today" className="text-sm font-medium text-accent-600 hover:underline dark:text-accent-400">
+          <Link
+            to="/today"
+            className="text-accent-600 dark:text-accent-400 text-sm font-medium hover:underline"
+          >
             Go to Today
           </Link>
         }

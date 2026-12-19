@@ -47,7 +47,9 @@ export interface DayGroup {
 export function selectUpcoming(tasks: readonly Task[], today: string, days = 7) {
   const start = fromIsoDate(today);
   const horizon = toIsoDate(addDays(start, days));
-  const future = sortTasks(tasks.filter((t) => isActive(t) && t.dueDate !== null && t.dueDate > today));
+  const future = sortTasks(
+    tasks.filter((t) => isActive(t) && t.dueDate !== null && t.dueDate > today),
+  );
   const groups: DayGroup[] = Array.from({ length: days }, (_, i) => ({
     date: toIsoDate(addDays(start, i + 1)),
     tasks: [],
@@ -80,8 +82,11 @@ export function selectByTag(tasks: readonly Task[], tag: string) {
 
 export function allTags(tasks: readonly Task[]): string[] {
   const counts = new Map<string, number>();
-  for (const t of tasks) if (isActive(t)) for (const tag of t.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
-  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([tag]) => tag);
+  for (const t of tasks)
+    if (isActive(t)) for (const tag of t.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([tag]) => tag);
 }
 
 /** Case-insensitive search over title, notes, tags and subtasks. Every word must match. */
@@ -89,7 +94,12 @@ export function searchTasks(tasks: readonly Task[], query: string): Task[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return [];
   return tasks.filter((t) => {
-    const haystack = [t.title, t.notes, ...t.tags.map((x) => `#${x}`), ...t.subtasks.map((s) => s.title)]
+    const haystack = [
+      t.title,
+      t.notes,
+      ...t.tags.map((x) => `#${x}`),
+      ...t.subtasks.map((s) => s.title),
+    ]
       .join(' ')
       .toLowerCase();
     return words.every((w) => haystack.includes(w));

@@ -68,5 +68,6 @@ export function useHotkeys(map: HotkeyMap) {
   }, []);
 }
 
-export const isMac = typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test(navigator.userAgent);
+export const isMac =
+  typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test(navigator.userAgent);
 export const modKey = isMac ? '⌘' : 'Ctrl';

@@ -58,12 +58,7 @@ export function ProjectPage() {
       }
     >
       <QuickAdd defaults={{ projectId: project.id }} className="mb-6" />
-      <TaskSection
-        title="Open"
-        tasks={open}
-        hideProject
-        empty={<EmptyInline />}
-      />
+      <TaskSection title="Open" tasks={open} hideProject empty={<EmptyInline />} />
       <TaskSection title="Completed" tasks={done} hideProject defaultOpen={false} />
     </Page>
   );

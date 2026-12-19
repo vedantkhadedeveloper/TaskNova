@@ -52,7 +52,9 @@ export function CompletedPage() {
           description="Tasks you finish show up here."
         />
       ) : (
-        byDay.map(([day, list]) => <TaskSection key={day} title={formatDueDate(day)} tasks={list} />)
+        byDay.map(([day, list]) => (
+          <TaskSection key={day} title={formatDueDate(day)} tasks={list} />
+        ))
       )}
     </Page>
   );

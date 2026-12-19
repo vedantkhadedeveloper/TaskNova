@@ -109,7 +109,7 @@ function ProgressStrip({ done, goal, streak }: { done: number; goal: number; str
           aria-valuemax={goal}
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-accent-500 to-fuchsia-500 transition-[width] duration-500"
+            className="from-accent-500 h-full rounded-full bg-gradient-to-r to-fuchsia-500 transition-[width] duration-500"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -119,7 +119,9 @@ function ProgressStrip({ done, goal, streak }: { done: number; goal: number; str
         title="Days in a row with at least one completed task"
       >
         <Flame
-          className={streak > 0 ? 'size-4 text-orange-500' : 'size-4 text-zinc-300 dark:text-zinc-600'}
+          className={
+            streak > 0 ? 'size-4 text-orange-500' : 'size-4 text-zinc-300 dark:text-zinc-600'
+          }
           aria-hidden
         />
         <span className="font-semibold tabular-nums">{streak}</span>

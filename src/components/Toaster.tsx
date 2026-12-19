@@ -15,15 +15,19 @@ export function Toaster() {
         <div
           key={t.id}
           role="status"
-          className="pointer-events-auto flex w-full max-w-sm animate-slide-up items-center gap-3 rounded-xl bg-zinc-900 py-2.5 pr-2 pl-4 text-sm text-white shadow-lg ring-1 ring-white/10 dark:bg-zinc-800"
+          className="animate-slide-up pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl bg-zinc-900 py-2.5 pr-2 pl-4 text-sm text-white shadow-lg ring-1 ring-white/10 dark:bg-zinc-800"
         >
-          {t.tone === 'success' && <CheckCircle2 className="size-4 shrink-0 text-emerald-400" aria-hidden />}
-          {t.tone === 'error' && <AlertCircle className="size-4 shrink-0 text-red-400" aria-hidden />}
+          {t.tone === 'success' && (
+            <CheckCircle2 className="size-4 shrink-0 text-emerald-400" aria-hidden />
+          )}
+          {t.tone === 'error' && (
+            <AlertCircle className="size-4 shrink-0 text-red-400" aria-hidden />
+          )}
           <span className="min-w-0 flex-1">{t.message}</span>
           {t.action && (
             <button
               type="button"
-              className={cn('rounded-md px-2 py-1 font-semibold text-accent-300 hover:bg-white/10')}
+              className={cn('text-accent-300 rounded-md px-2 py-1 font-semibold hover:bg-white/10')}
               onClick={() => {
                 t.action!.onClick();
                 dismiss(t.id);

@@ -8,7 +8,8 @@ export function useToday(): string {
   useEffect(() => {
     const refresh = () => setToday(todayIso());
     const now = new Date();
-    const msToMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
+    const msToMidnight =
+      new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
     const timer = window.setTimeout(refresh, msToMidnight + 1000);
     document.addEventListener('visibilitychange', refresh);
     return () => {

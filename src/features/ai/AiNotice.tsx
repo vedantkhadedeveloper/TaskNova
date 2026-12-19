@@ -15,9 +15,13 @@ export function AiNotice({ compact }: { compact?: boolean }) {
       <div className="text-zinc-600 dark:text-zinc-400">
         <p className="font-medium text-zinc-900 dark:text-zinc-100">AI features are turned off</p>
         <p className="mt-1">
-          Add a <code className="rounded bg-zinc-100 px-1 font-mono text-xs dark:bg-zinc-800">GEMINI_API_KEY</code>{' '}
-          to <code className="rounded bg-zinc-100 px-1 font-mono text-xs dark:bg-zinc-800">.env</code> (local) or
-          your Vercel project settings, then reload. Everything else works without it.
+          Add a{' '}
+          <code className="rounded bg-zinc-100 px-1 font-mono text-xs dark:bg-zinc-800">
+            GEMINI_API_KEY
+          </code>{' '}
+          to{' '}
+          <code className="rounded bg-zinc-100 px-1 font-mono text-xs dark:bg-zinc-800">.env</code>{' '}
+          (local) or your Vercel project settings, then reload. Everything else works without it.
         </p>
       </div>
     </div>

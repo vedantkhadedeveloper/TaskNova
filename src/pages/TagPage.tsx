@@ -13,7 +13,11 @@ export function TagPage() {
   const tagged = useMemo(() => selectByTag(tasks, tag), [tasks, tag]);
 
   return (
-    <Page title={`#${tag}`} icon={<Hash className="text-accent-500" />} subtitle="Open tasks with this tag.">
+    <Page
+      title={`#${tag}`}
+      icon={<Hash className="text-accent-500" />}
+      subtitle="Open tasks with this tag."
+    >
       {tagged.length ? (
         <TaskList tasks={tagged} />
       ) : (

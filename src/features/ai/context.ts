@@ -22,9 +22,5 @@ export function toTaskContext(task: Task): TaskContext {
  * dated tasks by due date, then by priority. Capped to keep requests small.
  */
 export function openTaskContext(tasks: readonly Task[]): TaskContext[] {
-  return tasks
-    .filter(isActive)
-    .sort(compareTasks)
-    .slice(0, MAX_CONTEXT_TASKS)
-    .map(toTaskContext);
+  return tasks.filter(isActive).sort(compareTasks).slice(0, MAX_CONTEXT_TASKS).map(toTaskContext);
 }

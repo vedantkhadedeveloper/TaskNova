@@ -90,7 +90,7 @@ export function AppShell() {
 
         <main id="main" className="relative min-h-0 flex-1 overflow-y-auto" tabIndex={-1}>
           {navigation.state === 'loading' && (
-            <div className="absolute inset-x-0 top-0 z-10 h-0.5 animate-pulse bg-accent-500" />
+            <div className="bg-accent-500 absolute inset-x-0 top-0 z-10 h-0.5 animate-pulse" />
           )}
           <Suspense fallback={<PageSpinner />}>
             <Outlet />

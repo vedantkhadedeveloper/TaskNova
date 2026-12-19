@@ -18,7 +18,10 @@ function renderInline(text: string): ReactNode[] {
     if (match.index > last) out.push(text.slice(last, match.index));
     if (token.startsWith('`')) {
       out.push(
-        <code key={key++} className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-zinc-800">
+        <code
+          key={key++}
+          className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-zinc-800"
+        >
           {token.slice(1, -1)}
         </code>,
       );
@@ -47,7 +50,10 @@ export function Markdown({ children }: { children: string }) {
         if (block.kind === 'p') return <p key={i}>{renderInline(block.text)}</p>;
         const List = block.kind;
         return (
-          <List key={i} className={List === 'ul' ? 'list-disc space-y-1 pl-5' : 'list-decimal space-y-1 pl-5'}>
+          <List
+            key={i}
+            className={List === 'ul' ? 'list-disc space-y-1 pl-5' : 'list-decimal space-y-1 pl-5'}
+          >
             {block.items.map((item, j) => (
               <li key={j}>{renderInline(item)}</li>
             ))}

@@ -32,7 +32,13 @@ function draftToTask(draft: TaskDraft, defaults: QuickAddDefaults): NewTask {
   };
 }
 
-export function QuickAdd({ defaults = {}, autoFocus, onCreated, placeholder, className }: QuickAddProps) {
+export function QuickAdd({
+  defaults = {},
+  autoFocus,
+  onCreated,
+  placeholder,
+  className,
+}: QuickAddProps) {
   const [text, setText] = useState('');
   const [aiBusy, setAiBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -51,9 +57,16 @@ export function QuickAdd({ defaults = {}, autoFocus, onCreated, placeholder, cla
 
   const submitLocal = () => {
     if (!parsed) return;
-    const task = addTask({ ...parsed, dueDate: parsed.dueDate ?? defaults.dueDate ?? null, projectId: defaults.projectId ?? null });
+    const task = addTask({
+      ...parsed,
+      dueDate: parsed.dueDate ?? defaults.dueDate ?? null,
+      projectId: defaults.projectId ?? null,
+    });
     if (onCreated) {
-      toast('Task added', { tone: 'success', action: { label: 'Open', onClick: () => selectTask(task.id) } });
+      toast('Task added', {
+        tone: 'success',
+        action: { label: 'Open', onClick: () => selectTask(task.id) },
+      });
     }
     finish(1);
   };
@@ -63,9 +76,16 @@ export function QuickAdd({ defaults = {}, autoFocus, onCreated, placeholder, cla
     if (!input || aiBusy) return;
     setAiBusy(true);
     try {
-      const result = await callAi({ action: 'parse', text: input, today: todayIso(), timeZone: userTimeZone() });
+      const result = await callAi({
+        action: 'parse',
+        text: input,
+        today: todayIso(),
+        timeZone: userTimeZone(),
+      });
       const created = addTasks(result.tasks.map((d) => draftToTask(d, defaults)));
-      toast(created.length === 1 ? 'Task added by Nova' : `Nova added ${created.length} tasks`, { tone: 'success' });
+      toast(created.length === 1 ? 'Task added by Nova' : `Nova added ${created.length} tasks`, {
+        tone: 'success',
+      });
       finish(created.length);
     } catch (error) {
       const message = error instanceof AiError ? error.message : 'Something went wrong.';
@@ -95,25 +115,37 @@ export function QuickAdd({ defaults = {}, autoFocus, onCreated, placeholder, cla
   const chips = parsed
     ? [
         parsed.dueDate && (
-          <Badge key="d" className="bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+          <Badge
+            key="d"
+            className="bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+          >
             {formatDueDate(parsed.dueDate)}
             {parsed.dueTime && ` · ${formatTime(parsed.dueTime)}`}
           </Badge>
         ),
         parsed.priority !== 'none' && (
-          <Badge key="p" className={cn('bg-zinc-100 dark:bg-zinc-800', PRIORITY_STYLES[parsed.priority].text)}>
+          <Badge
+            key="p"
+            className={cn('bg-zinc-100 dark:bg-zinc-800', PRIORITY_STYLES[parsed.priority].text)}
+          >
             {PRIORITY_LABEL[parsed.priority]} priority
           </Badge>
         ),
         parsed.estimateMinutes && <Badge key="e">~{formatMinutes(parsed.estimateMinutes)}</Badge>,
         parsed.recurrence && (
-          <Badge key="r" className="bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300">
+          <Badge
+            key="r"
+            className="bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300"
+          >
             <Repeat aria-hidden />
             {RECURRENCE_LABEL[parsed.recurrence]}
           </Badge>
         ),
         ...parsed.tags.map((t) => (
-          <Badge key={`t-${t}`} className="bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-300">
+          <Badge
+            key={`t-${t}`}
+            className="bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-300"
+          >
             #{t}
           </Badge>
         )),
@@ -122,7 +154,7 @@ export function QuickAdd({ defaults = {}, autoFocus, onCreated, placeholder, cla
 
   return (
     <form onSubmit={onSubmit} className={cn('group/qa', className)}>
-      <div className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 shadow-xs transition focus-within:border-accent-500 focus-within:ring-4 focus-within:ring-accent-500/10 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="focus-within:border-accent-500 focus-within:ring-accent-500/10 flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 shadow-xs transition focus-within:ring-4 dark:border-zinc-800 dark:bg-zinc-900">
         <Plus className="size-4 shrink-0 text-zinc-400" aria-hidden />
         <input
           ref={inputRef}
@@ -151,7 +183,13 @@ export function QuickAdd({ defaults = {}, autoFocus, onCreated, placeholder, cla
                 <span className="max-sm:sr-only">AI</span>
               </Button>
             )}
-            <Button type="submit" variant="primary" size="icon-sm" aria-label="Add task" disabled={aiBusy}>
+            <Button
+              type="submit"
+              variant="primary"
+              size="icon-sm"
+              aria-label="Add task"
+              disabled={aiBusy}
+            >
               <CornerDownLeft />
             </Button>
           </div>
@@ -165,7 +203,8 @@ export function QuickAdd({ defaults = {}, autoFocus, onCreated, placeholder, cla
       )}
       {text.trim() && aiEnabled && (
         <p className="mt-1.5 hidden px-1 text-xs text-zinc-400 sm:block">
-          <Kbd>Enter</Kbd> to add · <Kbd>{modKey}</Kbd>+<Kbd>Enter</Kbd> to let Nova split and enrich it
+          <Kbd>Enter</Kbd> to add · <Kbd>{modKey}</Kbd>+<Kbd>Enter</Kbd> to let Nova split and
+          enrich it
         </p>
       )}
     </form>

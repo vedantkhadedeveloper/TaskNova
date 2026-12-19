@@ -81,7 +81,10 @@ describe('selectToday', () => {
 describe('selectUpcoming', () => {
   it('groups the next days and collects the rest under later', () => {
     const { groups, later } = selectUpcoming(
-      [task({ title: 'tomorrow', dueDate: '2026-12-17' }), task({ title: 'far', dueDate: '2027-02-01' })],
+      [
+        task({ title: 'tomorrow', dueDate: '2026-12-17' }),
+        task({ title: 'far', dueDate: '2027-02-01' }),
+      ],
       TODAY,
       7,
     );
@@ -96,7 +99,10 @@ describe('searchTasks', () => {
   it('matches every word across title, notes, tags and subtasks', () => {
     const items = [
       task({ title: 'Quarterly report', tags: ['work'] }),
-      task({ title: 'Groceries', subtasks: [{ id: 's', title: 'Buy oat milk', completed: false }] }),
+      task({
+        title: 'Groceries',
+        subtasks: [{ id: 's', title: 'Buy oat milk', completed: false }],
+      }),
     ];
     expect(searchTasks(items, 'report #work').map((t) => t.title)).toEqual(['Quarterly report']);
     expect(searchTasks(items, 'OAT')).toHaveLength(1);
@@ -106,7 +112,10 @@ describe('searchTasks', () => {
 
 describe('allTags', () => {
   it('lists tags of open tasks by frequency', () => {
-    expect(allTags([task({ tags: ['b', 'a'] }), task({ tags: ['a'] }), doneOn(TODAY)])).toEqual(['a', 'b']);
+    expect(allTags([task({ tags: ['b', 'a'] }), task({ tags: ['a'] }), doneOn(TODAY)])).toEqual([
+      'a',
+      'b',
+    ]);
   });
 });
 

@@ -40,11 +40,13 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-      <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-accent-50 text-accent-600 dark:bg-accent-950 dark:text-accent-300 [&_svg]:size-6">
+      <div className="bg-accent-50 text-accent-600 dark:bg-accent-950 dark:text-accent-300 mb-4 flex size-12 items-center justify-center rounded-2xl [&_svg]:size-6">
         {icon}
       </div>
       <h3 className="text-sm font-semibold">{title}</h3>
-      {description && <p className="mt-1 max-w-sm text-sm text-zinc-500 dark:text-zinc-400">{description}</p>}
+      {description && (
+        <p className="mt-1 max-w-sm text-sm text-zinc-500 dark:text-zinc-400">{description}</p>
+      )}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -64,10 +66,20 @@ export function Card({ children, className }: { children: ReactNode; className?:
 }
 
 /** Small uppercase section heading with an optional count and trailing action. */
-export function SectionHeading({ children, count, action }: { children: ReactNode; count?: number; action?: ReactNode }) {
+export function SectionHeading({
+  children,
+  count,
+  action,
+}: {
+  children: ReactNode;
+  count?: number;
+  action?: ReactNode;
+}) {
   return (
     <div className="mb-1 flex items-center gap-2 px-1">
-      <h2 className="text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{children}</h2>
+      <h2 className="text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+        {children}
+      </h2>
       {count !== undefined && <span className="text-xs text-zinc-400 tabular-nums">{count}</span>}
       {action && <div className="ml-auto">{action}</div>}
     </div>
