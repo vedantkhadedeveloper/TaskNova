@@ -5,6 +5,13 @@ import { UpstreamError, type GenerateJson } from './gemini.js';
 import { handleHttp } from './http.js';
 import { RateLimiter } from './rate-limit.js';
 
+// No test may reach the network: the SDK answers with a canned chat reply.
+vi.mock('@google/genai', () => ({
+  GoogleGenAI: class {
+    models = { generateContent: async () => ({ text: JSON.stringify({ reply: 'Hi!' }) }) };
+  },
+}));
+
 const ok = (value: unknown): GenerateJson => vi.fn(async () => value);
 
 describe('handleAiRequest', () => {
@@ -174,5 +181,35 @@ describe('RateLimiter', () => {
     expect(limiter.take('b')).toBe(true);
     t = 1000;
     expect(limiter.take('a')).toBe(true);
+  });
+});
+
+describe('request size', () => {
+  it('accepts a maximal valid chat request', async () => {
+    const task = {
+      id: 'x'.repeat(36),
+      title: 't'.repeat(300),
+      priority: 'high',
+      status: 'todo',
+      dueDate: '2026-12-16',
+      tags: ['tag'],
+      estimateMinutes: 30,
+    };
+    const body = JSON.stringify({
+      action: 'chat',
+      today: '2026-12-16',
+      messages: Array.from({ length: 30 }, (_, i) => ({
+        role: i % 2 ? 'assistant' : 'user',
+        content: 'm'.repeat(4000),
+      })),
+      tasks: Array.from({ length: 100 }, () => task),
+    });
+    const result = await handleHttp({
+      method: 'POST',
+      body,
+      clientId: 'size-test',
+      env: { GEMINI_API_KEY: 'k' },
+    });
+    expect(result).toEqual({ status: 200, body: { reply: 'Hi!' } });
   });
 });

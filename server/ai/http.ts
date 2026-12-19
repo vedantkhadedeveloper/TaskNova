@@ -11,7 +11,11 @@ export interface HttpInput {
   env: { GEMINI_API_KEY?: string | undefined; GEMINI_MODEL?: string | undefined };
 }
 
-const MAX_BODY_BYTES = 64 * 1024;
+/**
+ * Comfortably above the largest body the schema accepts (30 messages of 4,000
+ * characters plus 100 tasks), so only abusive requests are cut off here.
+ */
+const MAX_BODY_BYTES = 256 * 1024;
 const limiter = new RateLimiter(30, 60_000);
 
 let cached: { key: string; model: string; generate: GenerateJson } | undefined;
