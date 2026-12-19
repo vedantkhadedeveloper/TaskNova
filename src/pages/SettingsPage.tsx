@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { Download, Monitor, Moon, Settings, Sparkles, Sun, Trash2, Upload } from 'lucide-react';
 import { Page } from '@/components/Page';
 import { Button } from '@/components/ui/Button';
+import { Switch } from '@/components/ui/Switch';
 import { Card } from '@/components/ui/misc';
 import { cn } from '@/lib/cn';
 import { toIsoDate } from '@/lib/dates';
@@ -77,6 +78,8 @@ export default function SettingsPage() {
           />
         </Section>
 
+        <RemindersSection />
+
         <Section
           title={
             <span className="flex items-center gap-2">
@@ -121,6 +124,60 @@ export default function SettingsPage() {
         <DataSection />
       </div>
     </Page>
+  );
+}
+
+function RemindersSection() {
+  const enabled = useTaskStore((s) => s.settings.reminders);
+  const updateSettings = useTaskStore((s) => s.updateSettings);
+  const supported = typeof Notification !== 'undefined';
+  const [permission, setPermission] = useState(supported ? Notification.permission : 'denied');
+
+  const requestPermission = async () => {
+    const result = await Notification.requestPermission();
+    setPermission(result);
+    if (result === 'granted') {
+      new Notification('TaskNova', { body: 'Notifications are on.', icon: '/favicon.svg' });
+    }
+  };
+
+  return (
+    <Section title="Reminders">
+      <Row
+        label="Remind me when tasks are due"
+        hint="For tasks with a due time, while TaskNova is open."
+      >
+        <Switch
+          checked={enabled}
+          onChange={(reminders) => updateSettings({ reminders })}
+          label="Due-time reminders"
+        />
+      </Row>
+      {supported && (
+        <Row
+          label="System notifications"
+          hint={
+            permission === 'denied'
+              ? 'Blocked in your browser settings.'
+              : 'Show reminders and timer alerts even when the tab is in the background.'
+          }
+        >
+          {permission === 'granted' ? (
+            <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              Allowed
+            </span>
+          ) : (
+            <Button
+              size="sm"
+              disabled={permission === 'denied'}
+              onClick={() => void requestPermission()}
+            >
+              Allow notifications
+            </Button>
+          )}
+        </Row>
+      )}
+    </Section>
   );
 }
 

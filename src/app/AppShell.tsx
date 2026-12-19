@@ -12,6 +12,8 @@ import { ProjectDialog } from '@/features/projects/ProjectDialog';
 import { QuickAddDialog } from '@/features/tasks/components/QuickAddDialog';
 import { TaskDetail } from '@/features/tasks/components/TaskDetail';
 import { useLoadAiStatus } from '@/hooks/useAiStatus';
+import { useDueReminders } from '@/features/reminders/useDueReminders';
+import { useListNavigation } from '@/features/tasks/useListNavigation';
 import { useHotkeys } from '@/hooks/useHotkeys';
 import { useApplyTheme } from '@/hooks/useTheme';
 import { useUiStore } from '@/stores/ui-store';
@@ -21,6 +23,7 @@ import { Logo, Sidebar } from './Sidebar';
 export function AppShell() {
   useApplyTheme();
   useLoadAiStatus();
+  useDueReminders();
   const navigate = useNavigate();
   const location = useLocation();
   const navigation = useNavigation();
@@ -32,7 +35,10 @@ export function AppShell() {
     useUiStore.getState().setMobileNavOpen(false);
   }, [location.pathname]);
 
+  const listNavigation = useListNavigation();
+
   useHotkeys({
+    ...listNavigation,
     n: () => ui.openQuickAdd(),
     q: () => ui.openQuickAdd(),
     'mod+k': () => ui.setCommandOpen(!useUiStore.getState().commandOpen),

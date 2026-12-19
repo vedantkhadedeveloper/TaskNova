@@ -1,6 +1,11 @@
 import { useEffect, useRef } from 'react';
 
-export type HotkeyMap = Record<string, (event: KeyboardEvent) => void>;
+/** Return `false` from a handler to decline the key and keep the browser's default action. */
+export type HotkeyMap = Record<string, (event: KeyboardEvent) => boolean | void>;
+
+function run(handler: HotkeyMap[string], event: KeyboardEvent) {
+  if (handler(event) !== false) event.preventDefault();
+}
 
 /** True when typing in a field, where single-key shortcuts must not fire. */
 function isTyping(target: EventTarget | null): boolean {
@@ -31,19 +36,15 @@ export function useHotkeys(map: HotkeyMap) {
 
       if (mod) {
         const handler = handlers[combo];
-        if (handler) {
-          event.preventDefault();
-          handler(event);
-        }
+        if (handler) run(handler, event);
         return;
       }
       if (event.altKey || isTyping(event.target)) return;
 
       const sequence = pending ? `${pending} ${key}` : null;
       if (sequence && handlers[sequence]) {
-        event.preventDefault();
         pending = null;
-        handlers[sequence](event);
+        run(handlers[sequence], event);
         return;
       }
       if (Object.keys(handlers).some((k) => k.startsWith(`${key} `))) {
@@ -54,10 +55,7 @@ export function useHotkeys(map: HotkeyMap) {
       }
       pending = null;
       const handler = handlers[key];
-      if (handler) {
-        event.preventDefault();
-        handler(event);
-      }
+      if (handler) run(handler, event);
     };
 
     window.addEventListener('keydown', onKeyDown);

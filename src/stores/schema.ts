@@ -48,7 +48,7 @@ const SettingsSchema = z.object({
   shortBreakMinutes: z.number().int().min(1).max(60),
   longBreakMinutes: z.number().int().min(1).max(120),
   dailyGoal: z.number().int().min(1).max(100),
-  aiQuickAdd: z.boolean(),
+  reminders: z.boolean(),
 });
 
 export const PersistedDataSchema = z.object({

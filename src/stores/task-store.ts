@@ -31,8 +31,8 @@ export interface Settings {
   longBreakMinutes: number;
   /** Tasks the user aims to complete per day. */
   dailyGoal: number;
-  /** Use the AI parser for quick add when available. */
-  aiQuickAdd: boolean;
+  /** Announce tasks when their due time arrives. */
+  reminders: boolean;
 }
 
 export interface FocusSession {
@@ -93,7 +93,7 @@ export const DEFAULT_SETTINGS: Settings = {
   shortBreakMinutes: 5,
   longBreakMinutes: 15,
   dailyGoal: 5,
-  aiQuickAdd: true,
+  reminders: true,
 };
 
 export const STORAGE_KEY = 'tasknova';

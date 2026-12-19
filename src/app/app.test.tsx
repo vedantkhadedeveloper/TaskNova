@@ -96,3 +96,19 @@ describe('TaskNova app', () => {
     expect(screen.getByRole('textbox', { name: 'Message Nova' })).toBeDisabled();
   });
 });
+
+describe('keyboard list navigation', () => {
+  it('moves through tasks with j/k and completes with x', async () => {
+    const user = userEvent.setup();
+    useTaskStore.getState().addTasks([{ title: 'First' }, { title: 'Second' }]);
+    renderApp('/inbox');
+    await screen.findByText('Second');
+
+    await user.keyboard('jj');
+    expect(document.activeElement).toHaveTextContent('Second');
+    await user.keyboard('k');
+    expect(document.activeElement).toHaveTextContent('First');
+    await user.keyboard('x');
+    expect(useTaskStore.getState().tasks.find((t) => t.title === 'First')!.status).toBe('done');
+  });
+});

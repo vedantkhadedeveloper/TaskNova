@@ -13,6 +13,14 @@ const GENERAL: Array<[string[], string]> = [
   [['Esc'], 'Close dialog or panel'],
 ];
 
+const LISTS: Array<[string[], string]> = [
+  [['J'], 'Next task'],
+  [['K'], 'Previous task'],
+  [['Enter'], 'Open task'],
+  [['X'], 'Complete task'],
+  [['Del'], 'Delete task'],
+];
+
 export function ShortcutsDialog() {
   const open = useUiStore((s) => s.shortcutsOpen);
   const setOpen = useUiStore((s) => s.setShortcutsOpen);
@@ -20,7 +28,10 @@ export function ShortcutsDialog() {
   return (
     <Dialog open={open} onClose={() => setOpen(false)} title="Keyboard shortcuts">
       <div className="grid gap-6 p-5 sm:grid-cols-2">
-        <ShortcutList title="General" items={GENERAL} />
+        <div className="space-y-6">
+          <ShortcutList title="General" items={GENERAL} />
+          <ShortcutList title="Task lists" items={LISTS} />
+        </div>
         <ShortcutList
           title="Go to"
           items={Object.entries(GO_SHORTCUTS).map(([key, { label }]) => [

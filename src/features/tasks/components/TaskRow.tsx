@@ -22,7 +22,7 @@ export const TaskRow = memo(function TaskRow({
   const done = task.status === 'done';
 
   return (
-    <li className="group relative">
+    <li className="group relative" data-task-id={task.id}>
       <div
         className={cn(
           'flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white dark:hover:bg-zinc-900',
