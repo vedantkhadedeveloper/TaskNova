@@ -12,19 +12,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <script>
-      // Apply the saved theme before first paint to avoid a flash of the wrong theme.
-      (function () {
-        try {
-          var raw = localStorage.getItem('tasknova');
-          var theme = raw ? (JSON.parse(raw).state || {}).settings?.theme : 'system';
-          var dark =
-            theme === 'dark' ||
-            ((!theme || theme === 'system') && matchMedia('(prefers-color-scheme: dark)').matches);
-          if (dark) document.documentElement.classList.add('dark');
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <noscript>TaskNova needs JavaScript to run.</noscript>

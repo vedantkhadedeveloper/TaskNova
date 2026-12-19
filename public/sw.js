@@ -5,8 +5,8 @@
  * - Hashed build assets (/assets/*): cache first; their names change on every deploy.
  * - /api/*: never cached; AI needs the network and its answers are personal.
  */
-const CACHE = 'tasknova-v1';
-const SHELL = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest'];
+const CACHE = 'tasknova-v2';
+const SHELL = ['/', '/index.html', '/theme-init.js', '/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
