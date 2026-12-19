@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+*.log
+.DS_Store
+.vercel
+
+# Local env files hold secrets: never commit them.
+.env
+.env.*
+!.env.example

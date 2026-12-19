@@ -1,0 +1,15 @@
+{
+  "name": "TaskNova",
+  "short_name": "TaskNova",
+  "description": "AI-powered, local-first task manager.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#4f46e5",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "shortcuts": [
+    { "name": "Today", "url": "/today" },
+    { "name": "Ask Nova", "url": "/assistant" }
+  ]
+}
